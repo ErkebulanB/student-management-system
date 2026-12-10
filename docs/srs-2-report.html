@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>СРС №2 · Студенттерді басқару жүйесі</title>
 <style>
-@page { size: A4; margin: 20mm 19mm; }
+@page { size: A4; margin: 18mm 19mm; }
 * { box-sizing: border-box; }
 body { margin: 0; color: #172a22; font: 11pt/1.48 "Noto Sans", sans-serif; }
 .sheet + .sheet { break-before: page; }
@@ -62,16 +62,16 @@ a { color: #176348; }
 <tr><td>Локал HTTP</td><td>Басты бет, студенттер беті, студент карточкасы, SQLite денсаулығы, XML, Swagger, OpenAPI және нақты ауа райы 200 қайтарды.</td></tr>
 </tbody>
 </table>
-<p class="evidence"><strong>Postman скриншотына орын.</strong> Postman Desktop Runner скриншоты әзірге алынбаған. Топтама CLI арқылы орындалды. Осы жерге Postman Desktop-тағы қорытынды терезесінің нақты скриншотын қосуға болады.</p>
+<p class="evidence"><strong>Postman скриншотына орын.</strong> Runner қорытындысын және студент қосуға берілген 403 пен 201 жауаптарын қосыңыз. Токендер мен құпиясөздер кадрға түспесін.</p>
 </section>
 
 <section class="sheet">
 <header><p class="kicker">Студенттерді басқару жүйесі · СРС №2</p></header>
 <h2>7. Deployment</h2>
-<p>Render үшін <code>render.yaml</code>, production іске қосу командасы, <code>.env.example</code> және <code>GET /health</code> дайындап қойылды. Сервер Render берген <code>PORT</code> мәнін қолданады. Render Blueprint жоспарында SQLite деректері үшін 1 ГБ тұрақты диск бар. Дерекқордың толық жолы — <code>/var/data/student-management.sqlite</code>.</p>
+<p>Render үшін <code>render.yaml</code>, production іске қосу командасы, <code>.env.example</code> және <code>GET /health</code> дайындап қойылды. Сервер Render берген <code>PORT</code> мәнін қолданады. Оқу көрсетілімі Render Free жоспарына арналған. SQLite файлы <code>data/student-management.sqlite</code> жолында жасалады. Қызмет ұйықтағанда, қайта іске қосылғанда немесе қайта орналастырылғанда енгізілген деректер жоғалады.</p>
 <p>Өндірістегі әкімшінің поштасы мен құпиясөзі Render ортасының айнымалылары арқылы беріледі. Render JWT кілтін жасайды. Өндірістік іске қосу кезінде жергілікті демо тіркелгілері өшіріледі.</p>
-<p>Git тарихында фундамент <code>f5a52a4</code> коммиті және <code>srs-1-foundation</code> тегімен сақталды. Жергілікті репозиторийде GitHub қашықтағы мекенжайы берілмеген. Render қызметі жарияланбаған. Жариялау және HTTPS арқылы тексеру реті <code>README.md</code> файлында көрсетілген.</p>
-<p class="evidence"><strong>Render скриншотына орын.</strong> Қызмет жарияланғаннан кейін HTTPS мекенжайын, <code>GET /health</code> жауабын және Render Dashboard скриншотын осы жерге қосыңыз.</p>
+<p>Git тарихында фундамент <code>f5a52a4</code> коммиті және <code>srs-1-foundation</code> тегімен сақталды. Render қызметі жарияланбаған және жария HTTP жауаптары әлі тексерілмеген. Жариялау және HTTPS арқылы тексеру реті <code>README.md</code> файлында көрсетілген.</p>
+<p class="evidence"><strong>Render скриншотына орын.</strong> Қызмет жарияланғаннан кейін HTTPS мекенжайын, <code>GET /health</code> жауабын және Free жоспары мен сәтті deploy статусы көрінетін Render Dashboard скриншотын осы жерге қосыңыз.</p>
 
 <h2>8. Қорытынды</h2>
 <p>Жергілікті қосымша API және браузер арқылы тіркелуді, аутентификацияны, рөлдер бойынша шектеуді және оқу жазбаларының CRUD операцияларын орындайды. Сыртқы ауа райы интеграциясы нақты HTTP сұрауымен, ал ақау сценарийлері оқшауланған тесттермен тексерілді. Swagger UI, Postman топтамасы, тесттер және Render конфигурациясы жобамен бірге беріледі.</p>

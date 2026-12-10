@@ -2,15 +2,10 @@ services:
   - type: web
     name: student-management-system
     runtime: node
-    plan: starter
-    numInstances: 1
+    plan: free
     buildCommand: npm ci --omit=dev --ignore-scripts
     startCommand: npm run start:production
     healthCheckPath: /health
-    disk:
-      name: sqlite-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: '24.22.1'
@@ -21,7 +16,7 @@ services:
       - key: DEMO_ACCOUNTS
         value: 'false'
       - key: DATABASE_PATH
-        value: /var/data/student-management.sqlite
+        value: data/student-management.sqlite
       - key: JWT_SECRET
         generateValue: true
       - key: ADMIN_EMAIL

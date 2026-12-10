@@ -67,24 +67,46 @@ Newman үшін алдымен басқа терминалда `npm start` іс�
 
 ## Render-ге орналастыру
 
-1. GitHub-та өз тіркелгіңізден бос репозиторий ашыңыз. Репозиторийді README немесе лицензиямен алдын ала толтырмай, оның HTTPS URL мекенжайын көшіріңіз.
-2. Жергілікті репозиторийге `origin` қосып, негізгі тармақ пен фундамент тегін жіберіңіз.
+Жобаны GitHub-тағы жеке репозиторийдің `main` тармағынан орналастырыңыз. Render Dashboard ішінде GitHub тіркелгісін байланыстырып, жоба репозиторийіне рұқсат беріңіз. **New → Blueprint** арқылы түбірдегі `render.yaml` файлын қолданыңыз немесе **New → Web Service** арқылы төмендегі параметрлерді қолмен енгізіңіз.
 
-   ```bash
-   git remote add origin https://github.com/ACCOUNT/student-management-system.git
-   git push -u origin main
-   git push origin srs-1-foundation
-   ```
+| Render өрісі | Мәні |
+| --- | --- |
+| Қызмет түрі / Runtime | Web Service / Node |
+| Тармақ / Root Directory | `main` / бос қалдырыңыз |
+| Instance Type | `Free` |
+| Build Command | `npm ci --omit=dev --ignore-scripts` |
+| Start Command | `npm run start:production` |
+| Health Check Path | `/health` |
 
-3. Render Dashboard ішінде **New → Blueprint** таңдаңыз. GitHub тіркелгісін байланыстырыңыз, осы репозиторийді таңдаңыз және түбірдегі `render.yaml` файлын қолданыңыз. Blueprint ақылы **Starter** қызметін және 1 ГБ тұрақты дискіні қолданады. Растамас бұрын Render көрсеткен бағасын қараңыз. [Render Blueprint параметрлері](https://render.com/docs/blueprint-spec)
-4. Render сұраған `ADMIN_EMAIL` және бірегей `ADMIN_PASSWORD` мәндерін енгізіңіз. Құпиясөз кемінде 14 таңба және ең көбі 72 байт болуы керек. Render `JWT_SECRET` мәнін өзі жасайды. Қосымша production режимінде демо тіркелгілерін өшіреді.
-5. Blueprint `/var/data` тұрақты дискін тіркейді. `DATABASE_PATH=/var/data/student-management.sqlite` SQLite файлын сол дискіде сақтайды. Қызметтің бір данасын пайдаланыңыз, себебі тіркелген диск бір қызмет данасына бекітіледі. Диск қолданылмаса, қайта орналастырғанда жергілікті SQLite деректері жоғалуы мүмкін. [Render тұрақты дискілері](https://render.com/docs/disks)
-6. Қызмет дайын болғанда оның URL мекенжайымен төмендегі HTTPS сұрауларын орындаңыз. Денсаулық тексерісі мен Swagger жауаптарын және әкімші кіруін растаңыз. Нақты URL мен скриншотты есепке қосыңыз.
+| Орта айнымалысы | Мәні |
+| --- | --- |
+| `NODE_VERSION` | `24.22.1` |
+| `NODE_ENV` | `production` |
+| `TRUST_PROXY` | `1` |
+| `DEMO_ACCOUNTS` | `false` |
+| `DATABASE_PATH` | `data/student-management.sqlite` |
+| `JWT_SECRET` | Blueprint өзі жасайды. Қолмен орнатсаңыз, `node -p "require('node:crypto').randomBytes(32).toString('hex')"` арқылы жасаңыз. |
+| `ADMIN_EMAIL` | Әкімшіге арналған өз пошта мекенжайыңыз. |
+| `ADMIN_PASSWORD` | Бірегей құпиясөз. 14 таңбадан кем емес және 72 байттан аспайды. |
+| `PORT` | Render береді. Dashboard ішінде қолмен толтырмаңыз. |
 
-   ```bash
-   curl -fsS https://SERVICE.onrender.com/health
-   curl -fsS -o /dev/null -w '%{http_code}\n' https://SERVICE.onrender.com/api-docs
-   ```
+`JWT_SECRET` және `ADMIN_PASSWORD` мәндерін тек Render Dashboard ішінде енгізіңіз. Демо тіркелгілері өндірістік режимде өшіріледі. Рөлдерді тексеру үшін жария серверде жаңа пайдаланушыны браузер арқылы тіркеңіз.
+
+**Тегін демонстрацияда SQLite деректері уақытша.** Render Free 15 минут белсенділік болмаған кезде қызметті ұйықтатады. Ұйқыға кеткенде, қайта іске қосылғанда немесе қайта орналастырылғанда жаңа студенттер, тіркелгілер және жазбалар жоғалады. Келесі іске қосылғанда бастапқы оқу деректері мен орта айнымалыларындағы әкімші қайта жасалады. Тұрақты диск және ақылы қызмет таңдалмайды. [Render Free шектеулері](https://render.com/docs/free)
+
+Render нақты HTTPS URL бергенде тексеріңіз:
+
+```bash
+curl -fsS https://SERVICE.onrender.com/health
+curl -fsS -o /dev/null -w '%{http_code}\n' https://SERVICE.onrender.com/api-docs
+curl -fsS https://SERVICE.onrender.com/api/weather
+```
+
+## Тапсыру скриншоттары
+
+- **Postman Desktop.** Collection Runner қорытындысы және екі жауап: пайдаланушы ретінде студент қосуға берілген `403`, әкімші ретінде студент қосуға берілген `201`. Сәтті кірудің дәлелі ретінде токен көрсетілмейтін `GET /api/profile` жауабын қолданыңыз. Authorization Headers, токен айнымалылары және кіру сұрауының құпиясөзі кадрға түспесін.
+- **Браузер.** Мекенжай жолағы көрінетін басты бет пен Алматы ауа райы, әкімшіге ашық «Студент қосу» батырмасы бар тізім және оқу жазбасы бар пайдаланушы беті. Swagger-ден `GET /api/profile` нәтижесінің `200` коды мен жауап денесін түсіріңіз. JWT көрінетін curl үзіндісін және тақырыптарды кадрдан тыс қалдырыңыз.
+- **Render.** Қызметтің `Free` жоспары, жария HTTPS URL және сәтті deploy статусы көрінетін Dashboard. Бөлек кадрда браузердегі жария `/health` жауабын және мекенжайын көрсетіңіз. Құпия айнымалылар мәндері бар экранды түсірмеңіз.
 
 ## Тапсыру материалдары
 

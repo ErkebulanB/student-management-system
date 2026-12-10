@@ -9,13 +9,13 @@
 | 3. Сыртқы API | Open-Meteo Алматы үшін HTTP 200 қайтарды. Chrome ішінде виджет 390 px енімен тексерілді. Таймаут пен сыртқы HTTP қатесі оқшау сынақта 503 берді. |
 | 4. Swagger / OpenAPI | `/api-docs` және ресурстары HTTP 200 қайтарды. OpenAPI 3.0.3 спецификациясы Swagger CLI арқылы тексерілді. Chrome ішінде Authorize және Try it out арқылы `GET /api/profile` сұрауы JWT токенімен HTTP 200 қайтарды. |
 | 5. Тестілеу | Node.js бойынша 28/28 тест, Newman бойынша 35 сұрау мен 39 тексеріс, қате саны 0. |
-| 6. Render | Blueprint, құпия айнымалылар, тұрақты SQLite дискі және health check дайын. Render URL әзірге жоқ. |
+| 6. Render | Render Free Blueprint, құпия айнымалылар және health check дайын. SQLite деректері уақытша. Render URL әзірге жоқ. |
 | 7. Материалдар | README, диаграммалар, API кестесі, Postman топтамасы, OpenAPI, есеп және қорғау сөзі дайын. |
 
 ## GitHub және Render
 
 - Git орнатылған. Фундамент коммиті — `f5a52a4`, тегі — `srs-1-foundation`.
-- GitHub CLI және Render CLI табылмады. GitHub қосқышы `ErkebulanB` тіркелгісін таныды. Осы атауда репозиторий табылмады және жергілікті `origin` берілмеген.
+- GitHub CLI арқылы `ErkebulanB` тіркелгісінің авторизациясы желіде расталды.
 - Render қызметі жарияланбаған. [README](README.md#render-ге-орналастыру) GitHub-қа жіберу, Blueprint таңдау, құпия мәндерді енгізу және жария URL-ді нақты HTTP арқылы тексеру қадамдарын қамтиды.
 - Newman нәтижелері есепте берілген. Postman Desktop және Render скриншоттарына есепте орын белгіленген.
 

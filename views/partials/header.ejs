@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Студенттерді басқару жүйесі</title>
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Негізгі мазмұнға өту</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">СБ</span><span>Студенттерді<br>басқару жүйесі</span></a>
+      <nav aria-label="Басты мәзір">
+        <a href="/" <% if (currentPath === '/') { %>aria-current="page"<% } %>>Басты бет</a>
+        <a href="/students" <% if (currentPath.startsWith('/students')) { %>aria-current="page"<% } %>>Студенттер</a>
+        <% if (viewer) { %><a href="/notes" <% if (currentPath.startsWith('/notes')) { %>aria-current="page"<% } %>>Жазбалар</a><% } %>
+        <a href="/api-docs">API құжаттамасы</a>
+      </nav>
+      <div class="account">
+        <% if (viewer) { %>
+          <a href="/profile"><%= viewer.name %></a>
+          <form method="post" action="/logout"><button class="button secondary small">Шығу</button></form>
+        <% } else { %>
+          <a href="/login">Кіру</a><a class="button small" href="/register">Тіркелу</a>
+        <% } %>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="shell main">

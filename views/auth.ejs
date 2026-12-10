@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<section class="narrow">
+  <h1><%= title %></h1>
+  <% if (registered) { %><p class="notice">Тіркелу сәтті аяқталды. Енді жүйеге кіре аласыз.</p><% } %>
+  <form class="panel stack" method="post" action="/auth/<%= registering ? 'register' : 'login' %>">
+    <% if (registering) { %><label>Аты<input name="name" autocomplete="name" maxlength="100" required></label><% } %>
+    <label>Электрондық пошта<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+    <label>Құпиясөз<input name="password" type="password" autocomplete="<%= registering ? 'new-password' : 'current-password' %>" <%= registering ? 'minlength=8' : '' %> required></label>
+    <button class="button"><%= title %></button>
+  </form>
+  <p><a class="record-link" href="<%= registering ? '/login' : '/register' %>"><%= registering ? 'Жүйеге кіру' : 'Жаңа тіркелгі ашу' %></a></p>
+</section>
+<%- include('partials/footer') %>

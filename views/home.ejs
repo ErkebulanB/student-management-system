@@ -1,2 +1,26 @@
-<!doctype html><html lang="kk"><meta charset="utf-8"><title><%= title %></title>
-<h1>Студенттерді басқару жүйесі</h1><a href="/students">Студенттер тізімі</a></html>
+<%- include('partials/header') %>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Оқу деректерін басқару</p>
+    <h1>Студенттерді<br>басқару жүйесі</h1>
+    <p>Студенттер тізімін, оқу топтарын және бағаларды бір жерден қараңыз.</p>
+    <div class="actions"><a class="button" href="/students">Студенттерді қарау <span aria-hidden="true">→</span></a>
+    <% if (viewer) { %><a class="button hero-secondary" href="/notes">Оқу жазбалары</a><% } %></div>
+  </div>
+  <aside class="weather" aria-labelledby="weather-title">
+    <p class="eyebrow">Ауа райы</p>
+    <h2 id="weather-title">Алматы</h2>
+    <div id="weather" aria-live="polite"><p>Деректер жүктелуде…</p></div>
+    <a href="https://open-meteo.com/">Open-Meteo</a>
+  </aside>
+</section>
+<section class="summary" aria-labelledby="summary-title">
+  <h2 id="summary-title">Жүйедегі деректер</h2>
+  <div class="metrics">
+    <article><p>Студенттер</p><strong><%= counts.students %></strong></article>
+    <article><p>Оқу топтары</p><strong><%= counts.groups %></strong></article>
+    <article><p>Пәндер</p><strong><%= counts.subjects %></strong></article>
+  </div>
+</section>
+<script defer src="/assets/weather.js"></script>
+<%- include('partials/footer') %>

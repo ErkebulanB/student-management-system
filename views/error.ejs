@@ -1,2 +1,5 @@
-<!doctype html><html lang="kk"><meta charset="utf-8"><title><%= title %></title>
-<h1><%= status %> · <%= title %></h1><p><%= message %></p><a href="/">Басты бет</a></html>
+<%- include('partials/header') %>
+<section class="panel narrow"><h1><%= status %> · Қате</h1><p><%= message %></p>
+<div class="actions"><button class="button secondary" type="button" id="back-button">Артқа</button><a class="button" href="/">Басты бет</a></div></section>
+<script defer src="/assets/forms.js"></script>
+<%- include('partials/footer') %>

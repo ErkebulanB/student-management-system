@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<a class="back" href="/students">← Студенттер</a>
+<div class="page-heading"><div><h1><%= student.lastName %> <%= student.firstName %></h1><p><%= student.studentNumber %> · <%= student.groupName %></p></div>
+<% if (viewer?.role === 'admin') { %><div class="actions"><a class="button" href="/students/<%= student.id %>/edit">Өңдеу</a>
+<form method="post" action="/students/<%= student.id %>/delete" data-confirm="Студентті жоюға сенімдісіз бе?"><button class="button danger">Жою</button></form></div><% } %></div>
+<div class="columns">
+<section class="panel"><h2>Жеке мәліметтер</h2><dl>
+<dt>Электрондық пошта</dt><dd><%= student.email %></dd>
+<dt>Туған күні</dt><dd><%= student.birthDate %></dd>
+<dt>Қабылданған жылы</dt><dd><%= student.enrollmentYear %></dd>
+<dt>Мәртебесі</dt><dd><%= statusNames[student.status] %></dd>
+<% if (student.profile) { %><dt>Қала</dt><dd><%= student.profile.city %></dd><dt>Өмірбаян</dt><dd><%= student.profile.biography %></dd><% } %>
+</dl></section>
+<section class="panel"><h2>Бағалар</h2>
+<% if (!student.grades.length) { %><p>Бағалар әлі енгізілмеген.</p><% } %>
+<dl><% for (const grade of student.grades) { %><dt><%= grade.subjectName %></dt><dd><%= grade.score %> / 100</dd><% } %></dl></section>
+</div>
+<script defer src="/assets/forms.js"></script>
+<%- include('partials/footer') %>

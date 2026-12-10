@@ -24,7 +24,7 @@ function studentApi(students, admin = (req, res, next) => next()) {
   router.put('/:id', admin, (req, res) => res.json(students.update(req.params.id, req.body)));
   router.delete('/:id', admin, (req, res) => {
     students.remove(req.params.id);
-    res.sendStatus(204);
+    res.status(204).end();
   });
   return router;
 }

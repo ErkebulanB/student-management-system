@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<h1>Оқу жазбалары</h1>
+<div class="columns note-columns">
+<section>
+  <h2><%= viewer.role === 'admin' ? 'Барлық жазбалар' : 'Менің жазбаларым' %></h2>
+  <% if (!notes.length) { %><p class="panel">Жазбалар әлі қосылмаған.</p><% } %>
+  <% for (const note of notes) { %><article class="panel note">
+    <h3><%= note.title %></h3><p class="note-content"><%= note.content %></p>
+    <% if (viewer.role === 'admin') { %><p class="muted">Пайдаланушы ID · <%= note.userId %></p><% } %>
+    <div class="actions"><a class="button secondary small" href="/notes/<%= note.id %>/edit">Өңдеу</a>
+    <form method="post" action="/notes/<%= note.id %>/delete" data-confirm="Жазбаны жоюға сенімдісіз бе?"><button class="button danger small">Жою</button></form></div>
+  </article><% } %>
+</section>
+<section><h2>Жаңа жазба</h2><form class="panel stack" method="post" action="/notes"><%- include('partials/note-fields', { note: {} }) %></form></section>
+</div>
+<script defer src="/assets/forms.js"></script>
+<%- include('partials/footer') %>

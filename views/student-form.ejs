@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<a class="back" href="<%= student.id ? '/students/' + student.id : '/students' %>">← Артқа</a>
+<h1><%= title %></h1>
+<form class="panel form-grid" method="post" action="<%= student.id ? '/students/' + student.id + '/edit' : '/students' %>">
+  <label>Аты<input name="firstName" value="<%= student.firstName %>" required maxlength="120"></label>
+  <label>Тегі<input name="lastName" value="<%= student.lastName %>" required maxlength="120"></label>
+  <label>Электрондық пошта<input name="email" type="email" value="<%= student.email %>" required maxlength="254"></label>
+  <label>Студент нөмірі<input name="studentNumber" value="<%= student.studentNumber %>" required maxlength="40"></label>
+  <label>Туған күні<input name="birthDate" type="date" value="<%= student.birthDate %>" required></label>
+  <label>Қабылданған жылы<input name="enrollmentYear" type="number" min="1900" max="2100" value="<%= student.enrollmentYear || new Date().getFullYear() %>" required></label>
+  <label>Оқу тобы<select name="groupId" required><% for (const group of groups) { %><option value="<%= group.id %>" <%= student.groupId === group.id ? 'selected' : '' %>><%= group.name %></option><% } %></select></label>
+  <label>Мәртебесі<select name="status" required><% for (const [key, label] of Object.entries(statusNames)) { %><option value="<%= key %>" <%= student.status === key ? 'selected' : '' %>><%= label %></option><% } %></select></label>
+  <div class="actions"><button class="button">Сақтау</button></div>
+</form>
+<%- include('partials/footer') %>

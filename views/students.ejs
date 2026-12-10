@@ -1,2 +1,12 @@
-<!doctype html><html lang="kk"><meta charset="utf-8"><title><%= title %></title>
-<h1><%= title %></h1><ul><% for (const student of students) { %><li><%= student.firstName %> <%= student.lastName %> · <%= student.groupName %></li><% } %></ul></html>
+<%- include('partials/header') %>
+<div class="page-heading"><div><h1>Студенттер</h1><p>Тізімдегі студенттер саны · <%= students.length %></p></div>
+<% if (viewer?.role === 'admin') { %><a class="button" href="/students/new">+ Студент қосу</a><% } %></div>
+<% if (!students.length) { %><p class="panel">Студенттер әлі қосылмаған.</p><% } else { %>
+<div class="table-wrap">
+<table><thead><tr><th scope="col">Студент</th><th scope="col">Нөмірі</th><th scope="col">Тобы</th><th scope="col">Мәртебесі</th></tr></thead>
+<tbody><% for (const student of students) { %>
+<tr><td><a class="record-link" href="/students/<%= student.id %>"><%= student.lastName %> <%= student.firstName %></a><br><small><%= student.email %></small></td>
+<td><%= student.studentNumber %></td><td><%= student.groupName %></td><td><span class="status <%= student.status %>"><%= statusNames[student.status] %></span></td></tr>
+<% } %></tbody></table>
+</div><% } %>
+<%- include('partials/footer') %>

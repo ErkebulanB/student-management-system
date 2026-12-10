@@ -1,0 +1,4982 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Студенттерді басқару жүйесі",
+    "version": "2.0.0",
+    "description": "СРС №2. Қорғалған операциялар үшін /auth/login арқылы JWT алыңыз, Authorize түймесін басып токенді енгізіңіз."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Ағымдағы сервер"
+    }
+  ],
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "tags": [
+          "Аутентификация"
+        ],
+        "summary": "Пайдаланушыны тіркейді және user рөлін береді.",
+        "description": "Пайдаланушыны тіркейді және user рөлін береді.",
+        "security": [],
+        "responses": {
+          "201": {
+            "description": "Ресурс жасалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Сұрау жиілігінің шегі асырылды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "message": "Сұрау жиілігінің шегі асырылды."
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Күту уақыты (секунд).",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "Аутентификация"
+        ],
+        "summary": "Бір сағатқа жарамды JWT береді.",
+        "description": "Бір сағатқа жарамды JWT береді.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Login"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Сұрау жиілігінің шегі асырылды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "message": "Сұрау жиілігінің шегі асырылды."
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Күту уақыты (секунд).",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/profile": {
+      "get": {
+        "tags": [
+          "Аутентификация"
+        ],
+        "summary": "Ағымдағы тіркелгінің профилін қайтарады.",
+        "description": "Ағымдағы тіркелгінің профилін қайтарады. JWT қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/students/xml": {
+      "get": {
+        "tags": [
+          "Студенттер"
+        ],
+        "summary": "Студенттер тізімін XML форматында қайтарады.",
+        "description": "Студенттер тізімін XML форматында қайтарады.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><students><student><id>1</id><firstName>Аружан</firstName></student></students>"
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/students": {
+      "get": {
+        "tags": [
+          "Студенттер"
+        ],
+        "summary": "Студенттер тізімін қайтарады.",
+        "description": "Студенттер тізімін қайтарады.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Student"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Студенттер"
+        ],
+        "summary": "Студентті қосады.",
+        "description": "Студентті қосады. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Ресурс жасалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/students/{id}": {
+      "get": {
+        "tags": [
+          "Студенттер"
+        ],
+        "summary": "Студентті көрсетеді.",
+        "description": "Студентті көрсетеді.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Студенттер"
+        ],
+        "summary": "Студентті жаңартады.",
+        "description": "Студентті жаңартады. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Студенттер"
+        ],
+        "summary": "Студентті жояды.",
+        "description": "Студентті жояды. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Ресурс жойылды."
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/api/groups": {
+      "get": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Топтар тізімін қайтарады.",
+        "description": "Топтар тізімін қайтарады.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Group"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Топты қосады.",
+        "description": "Топты қосады. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Ресурс жасалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Group"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/groups/{id}": {
+      "get": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Топты көрсетеді.",
+        "description": "Топты көрсетеді.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Group"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Топты жаңартады.",
+        "description": "Топты жаңартады. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Group"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Топты жояды.",
+        "description": "Топты жояды. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Ресурс жойылды."
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/api/subjects": {
+      "get": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Пәндер тізімін қайтарады.",
+        "description": "Пәндер тізімін қайтарады.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Subject"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Пәнді қосады.",
+        "description": "Пәнді қосады. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Ресурс жасалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubjectInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/subjects/{id}": {
+      "get": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Пәнді көрсетеді.",
+        "description": "Пәнді көрсетеді.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Пәнді жаңартады.",
+        "description": "Пәнді жаңартады. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubjectInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Пәнді жояды.",
+        "description": "Пәнді жояды. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Ресурс жойылды."
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/api/grades": {
+      "get": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Бағалар тізімін қайтарады.",
+        "description": "Бағалар тізімін қайтарады.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Grade"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Бағаны қосады.",
+        "description": "Бағаны қосады. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Ресурс жасалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grade"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GradeInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/grades/{id}": {
+      "get": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Бағаны көрсетеді.",
+        "description": "Бағаны көрсетеді.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grade"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Бағаны жаңартады.",
+        "description": "Бағаны жаңартады. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grade"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GradeInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Бағаны жояды.",
+        "description": "Бағаны жояды. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Ресурс жойылды."
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/api/student-profiles": {
+      "get": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Студент профильдерінің тізімін қайтарады.",
+        "description": "Студент профильдерінің тізімін қайтарады.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StudentProfile"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Студент профилін қосады.",
+        "description": "Студент профилін қосады. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Ресурс жасалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentProfile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentProfileInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/student-profiles/{id}": {
+      "get": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Студент профилін көрсетеді.",
+        "description": "Студент профилін көрсетеді.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentProfile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Студент профилін жаңартады.",
+        "description": "Студент профилін жаңартады. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentProfile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentProfileEdit"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Анықтамалықтар"
+        ],
+        "summary": "Студент профилін жояды.",
+        "description": "Студент профилін жояды. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Ресурс жойылды."
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/api/notes": {
+      "get": {
+        "tags": [
+          "Оқу жазбалары"
+        ],
+        "summary": "Оқу жазбаларының тізімін қайтарады.",
+        "description": "Оқу жазбаларының тізімін қайтарады. JWT қажет. Әкімші барлық жазбаны, пайдаланушы өз жазбасын басқарады.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Note"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Оқу жазбалары"
+        ],
+        "summary": "Оқу жазбасын қосады.",
+        "description": "Оқу жазбасын қосады. JWT қажет. Әкімші барлық жазбаны, пайдаланушы өз жазбасын басқарады.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Ресурс жасалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Note"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoteInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notes/{id}": {
+      "get": {
+        "tags": [
+          "Оқу жазбалары"
+        ],
+        "summary": "Оқу жазбасын көрсетеді.",
+        "description": "Оқу жазбасын көрсетеді. JWT қажет. Әкімші барлық жазбаны, пайдаланушы өз жазбасын басқарады.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Note"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Оқу жазбалары"
+        ],
+        "summary": "Оқу жазбасын жаңартады.",
+        "description": "Оқу жазбасын жаңартады. JWT қажет. Әкімші барлық жазбаны, пайдаланушы өз жазбасын басқарады.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Note"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoteInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Оқу жазбалары"
+        ],
+        "summary": "Оқу жазбасын жояды.",
+        "description": "Оқу жазбасын жояды. JWT қажет. Әкімші барлық жазбаны, пайдаланушы өз жазбасын басқарады.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Ресурс жойылды."
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/api/users": {
+      "get": {
+        "tags": [
+          "Тіркелгілер"
+        ],
+        "summary": "Тіркелгілер тізімін қайтарады.",
+        "description": "Тіркелгілер тізімін қайтарады. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/{id}": {
+      "get": {
+        "tags": [
+          "Тіркелгілер"
+        ],
+        "summary": "Тіркелгіні көрсетеді.",
+        "description": "Тіркелгіні көрсетеді. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Тіркелгілер"
+        ],
+        "summary": "Тіркелгіні жаңартады.",
+        "description": "Тіркелгіні жаңартады. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Тіркелгілер"
+        ],
+        "summary": "Тіркелгіні және оның жазбаларын жояды.",
+        "description": "Тіркелгіні және оның жазбаларын жояды. JWT және әкімші рөлі қажет.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Ресурс жойылды."
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Операцияны орындауға құқық жеткіліксіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 403,
+                    "message": "Операцияны орындауға құқық жеткіліксіз."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс табылмады.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 404,
+                    "message": "Ресурс табылмады."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ресурс идентификаторы.",
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/api/weather": {
+      "get": {
+        "tags": [
+          "Интеграция"
+        ],
+        "summary": "Open-Meteo арқылы Алматының ағымдағы ауа райын қайтарады.",
+        "description": "Open-Meteo арқылы Алматының ағымдағы ауа райын қайтарады.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Weather"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сыртқы ауа райы қызметі уақытша қолжетімсіз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 503,
+                    "message": "Сыртқы ауа райы қызметі уақытша қолжетімсіз."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "Жүйе"
+        ],
+        "summary": "Қолданба мен SQLite байланысын тексереді.",
+        "description": "Қолданба мен SQLite байланысын тексереді.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/openapi.json": {
+      "get": {
+        "tags": [
+          "Жүйе"
+        ],
+        "summary": "OpenAPI спецификациясын қайтарады.",
+        "description": "OpenAPI спецификациясын қайтарады.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "openapi": "3.0.3"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api-docs": {
+      "get": {
+        "tags": [
+          "Жүйе"
+        ],
+        "summary": "Swagger UI бетін көрсетеді.",
+        "description": "Swagger UI бетін көрсетеді.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<main id=\"swagger-ui\"></main>"
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<h1>500 · Қате</h1>"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "RegisterInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Арман"
+          },
+          "email": {
+            "type": "string",
+            "example": "user@example.test",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "example": "DemoUser!2026",
+            "format": "password",
+            "minLength": 8,
+            "maxLength": 72
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "password"
+        ]
+      },
+      "LoginInput": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.test",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "example": "DemoUser!2026",
+            "format": "password",
+            "minLength": 8,
+            "maxLength": 72
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "Login": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "example": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIn0.example"
+          },
+          "expiresIn": {
+            "type": "integer",
+            "example": 3600
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
+          }
+        },
+        "required": [
+          "token",
+          "expiresIn",
+          "user"
+        ]
+      },
+      "StudentInput": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "example": "Аян"
+          },
+          "lastName": {
+            "type": "string",
+            "example": "Омаров"
+          },
+          "email": {
+            "type": "string",
+            "example": "ayan@example.test",
+            "format": "email"
+          },
+          "studentNumber": {
+            "type": "string",
+            "example": "ST-101"
+          },
+          "birthDate": {
+            "type": "string",
+            "example": "2005-05-15",
+            "format": "date"
+          },
+          "enrollmentYear": {
+            "type": "integer",
+            "example": 2024,
+            "minimum": 1900,
+            "maximum": 2100
+          },
+          "status": {
+            "type": "string",
+            "example": "active",
+            "enum": [
+              "active",
+              "graduated",
+              "leave"
+            ]
+          },
+          "groupId": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "firstName",
+          "lastName",
+          "email",
+          "studentNumber",
+          "birthDate",
+          "enrollmentYear",
+          "status",
+          "groupId"
+        ]
+      },
+      "Student": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "firstName": {
+            "type": "string",
+            "example": "Аян"
+          },
+          "lastName": {
+            "type": "string",
+            "example": "Омаров"
+          },
+          "email": {
+            "type": "string",
+            "example": "ayan@example.test",
+            "format": "email"
+          },
+          "studentNumber": {
+            "type": "string",
+            "example": "ST-101"
+          },
+          "birthDate": {
+            "type": "string",
+            "example": "2005-05-15",
+            "format": "date"
+          },
+          "enrollmentYear": {
+            "type": "integer",
+            "example": 2024,
+            "minimum": 1900,
+            "maximum": 2100
+          },
+          "status": {
+            "type": "string",
+            "example": "active",
+            "enum": [
+              "active",
+              "graduated",
+              "leave"
+            ]
+          },
+          "groupId": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "groupName": {
+            "type": "string",
+            "example": "IT-2401"
+          }
+        },
+        "required": [
+          "id",
+          "firstName",
+          "lastName",
+          "email",
+          "studentNumber",
+          "birthDate",
+          "enrollmentYear",
+          "status",
+          "groupId",
+          "groupName"
+        ]
+      },
+      "StudentDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Student"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "profile": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string",
+                    "example": "Алматы"
+                  },
+                  "biography": {
+                    "type": "string",
+                    "example": "Веб-қосымшаларды әзірлеуге қызығады."
+                  }
+                },
+                "required": [
+                  "city",
+                  "biography"
+                ],
+                "nullable": true
+              },
+              "grades": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "example": 1,
+                      "minimum": 1
+                    },
+                    "studentId": {
+                      "type": "integer",
+                      "example": 1,
+                      "minimum": 1
+                    },
+                    "subjectId": {
+                      "type": "integer",
+                      "example": 1,
+                      "minimum": 1
+                    },
+                    "score": {
+                      "type": "integer",
+                      "example": 95,
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "subjectName": {
+                      "type": "string",
+                      "example": "Дерекқорлар"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "studentId",
+                    "subjectId",
+                    "score",
+                    "subjectName"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "profile",
+              "grades"
+            ]
+          }
+        ]
+      },
+      "GroupInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "IT-2401"
+          },
+          "program": {
+            "type": "string",
+            "example": "Ақпараттық жүйелер"
+          }
+        },
+        "required": [
+          "name",
+          "program"
+        ]
+      },
+      "Group": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "IT-2401"
+          },
+          "program": {
+            "type": "string",
+            "example": "Ақпараттық жүйелер"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "program"
+        ]
+      },
+      "SubjectInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Дерекқорлар"
+          },
+          "credits": {
+            "type": "integer",
+            "example": 4,
+            "minimum": 1,
+            "maximum": 30
+          }
+        },
+        "required": [
+          "name",
+          "credits"
+        ]
+      },
+      "Subject": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Дерекқорлар"
+          },
+          "credits": {
+            "type": "integer",
+            "example": 4,
+            "minimum": 1,
+            "maximum": 30
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "credits"
+        ]
+      },
+      "GradeInput": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "subjectId": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "score": {
+            "type": "integer",
+            "example": 95,
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "studentId",
+          "subjectId",
+          "score"
+        ]
+      },
+      "Grade": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "studentId": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "subjectId": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "score": {
+            "type": "integer",
+            "example": 95,
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "id",
+          "studentId",
+          "subjectId",
+          "score"
+        ]
+      },
+      "StudentProfileInput": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "city": {
+            "type": "string",
+            "example": "Алматы"
+          },
+          "biography": {
+            "type": "string",
+            "example": "Веб-қосымшаларды әзірлеуге қызығады."
+          }
+        },
+        "required": [
+          "studentId",
+          "city",
+          "biography"
+        ]
+      },
+      "StudentProfileEdit": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "example": "Алматы"
+          },
+          "biography": {
+            "type": "string",
+            "example": "Веб-қосымшаларды әзірлеуге қызығады."
+          }
+        },
+        "required": [
+          "city",
+          "biography"
+        ]
+      },
+      "StudentProfile": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "city": {
+            "type": "string",
+            "example": "Алматы"
+          },
+          "biography": {
+            "type": "string",
+            "example": "Веб-қосымшаларды әзірлеуге қызығады."
+          }
+        },
+        "required": [
+          "studentId",
+          "city",
+          "biography"
+        ]
+      },
+      "NoteInput": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "REST API",
+            "maxLength": 150
+          },
+          "content": {
+            "type": "string",
+            "example": "HTTP әдістері бойынша жазба.",
+            "maxLength": 5000
+          }
+        },
+        "required": [
+          "title",
+          "content"
+        ]
+      },
+      "Note": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "userId": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "title": {
+            "type": "string",
+            "example": "REST API",
+            "maxLength": 150
+          },
+          "content": {
+            "type": "string",
+            "example": "HTTP әдістері бойынша жазба.",
+            "maxLength": 5000
+          },
+          "createdAt": {
+            "type": "string",
+            "example": "2026-12-10 06:30:00"
+          },
+          "updatedAt": {
+            "type": "string",
+            "example": "2026-12-10 06:30:00"
+          }
+        },
+        "required": [
+          "id",
+          "userId",
+          "title",
+          "content",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "UserInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Арман"
+          },
+          "email": {
+            "type": "string",
+            "example": "user@example.test",
+            "format": "email"
+          },
+          "role": {
+            "type": "string",
+            "example": "user",
+            "enum": [
+              "admin",
+              "user"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "role"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Арман"
+          },
+          "email": {
+            "type": "string",
+            "example": "user@example.test",
+            "format": "email"
+          },
+          "role": {
+            "type": "string",
+            "example": "user",
+            "enum": [
+              "admin",
+              "user"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email",
+          "role"
+        ]
+      },
+      "Weather": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "example": "Алматы"
+          },
+          "temperature": {
+            "type": "number",
+            "example": -2.4,
+            "description": "Цельсий градусы"
+          },
+          "windSpeed": {
+            "type": "number",
+            "example": 10.2,
+            "description": "км/сағ"
+          },
+          "observedAt": {
+            "type": "string",
+            "example": "2026-12-10T11:30",
+            "description": "Алматының жергілікті уақыты"
+          },
+          "timezone": {
+            "type": "string",
+            "example": "Asia/Almaty"
+          },
+          "fetchedAt": {
+            "type": "string",
+            "example": "2026-12-10T06:30:00.000Z",
+            "format": "date-time"
+          },
+          "condition": {
+            "type": "string",
+            "example": "Ала бұлтты"
+          },
+          "weatherCode": {
+            "type": "integer",
+            "example": 2
+          }
+        },
+        "required": [
+          "city",
+          "temperature",
+          "windSpeed",
+          "observedAt",
+          "timezone",
+          "fetchedAt",
+          "condition",
+          "weatherCode"
+        ]
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "ok"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "integer",
+                "example": 422
+              },
+              "message": {
+                "type": "string",
+                "example": "Өріс жарамсыз."
+              }
+            },
+            "required": [
+              "status",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

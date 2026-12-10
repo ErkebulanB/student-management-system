@@ -1,0 +1,5 @@
+<%- include('partials/header') %>
+<a class="back" href="/notes">← Оқу жазбалары</a>
+<h1><%= title %></h1>
+<form class="panel stack narrow" method="post" action="/notes/<%= note.id %>/edit"><%- include('partials/note-fields') %></form>
+<%- include('partials/footer') %>

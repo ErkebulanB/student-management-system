@@ -22,7 +22,8 @@ function errorHandler(error, req, res, next) {
     req.app.locals.logger.error(error);
     message = 'Серверде ішкі қате пайда болды.';
   }
-  if (req.path.startsWith('/api/') || req.is('application/json')) {
+  if (res.locals.jsonResponse || req.path.startsWith('/api/') || req.path === '/health' || req.is('application/json')) {
+    if (status === 401 && req.path.startsWith('/api/')) res.set('WWW-Authenticate', 'Bearer');
     return res.status(status).json({ error: { status, message } });
   }
   res.status(status).render('error', { title: 'Қате', status, message });

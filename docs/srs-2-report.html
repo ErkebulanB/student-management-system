@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>СРС №2 · Студенттерді басқару жүйесі</title>
+<style>
+@page { size: A4; margin: 20mm 19mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #172a22; font: 11pt/1.48 "Noto Sans", sans-serif; }
+.sheet + .sheet { break-before: page; }
+header { border-top: 5px solid #176348; padding-top: 12pt; margin-bottom: 21pt; }
+.kicker { font-size: 9pt; font-weight: bold; color: #176348; text-transform: uppercase; letter-spacing: .06em; }
+h1 { font-size: 28pt; letter-spacing: -.02em; line-height: 1.16; margin: 8pt 0; }
+h2 { font-size: 15pt; line-height: 1.2; margin: 17pt 0 6pt; break-after: avoid; }
+p { margin: 0 0 9pt; }
+small, .subtle { color: #43584d; }
+code { font: .9em "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; margin: 9pt 0 13pt; font-size: 9.5pt; }
+thead { background: #eaf2eb; }
+td, th { text-align: left; border: 1px solid #cbdace; padding: 5pt 7pt; vertical-align: top; }
+tr { break-inside: avoid; }
+.evidence { background: #eff5ef; border-left: 3px solid #176348; padding: 9pt 11pt; }
+a { color: #176348; }
+</style>
+</head>
+<body>
+<section class="sheet">
+<header>
+<p class="kicker">Веб-сервистерді әзірлеу · СРС №2</p>
+<h1>Студенттерді<br>басқару жүйесі</h1>
+<p class="subtle">Student Management System · 10 желтоқсан 2026 ж.</p>
+</header>
+
+<h2>1. Кіріспе</h2>
+<p>Жобаның мақсаты — студенттердің оқу деректерін және пайдаланушылардың оқу жазбаларын басқаратын веб-сервис әзірлеу. Express HTTP сұрауларын қабылдайды, контроллерлер модельдерге жүгінеді, EJS браузерге HTML беттерін береді. REST API JSON форматында жауап береді. <code>GET /api/students/xml</code> студенттер тізімін XML форматында ұсынады.</p>
+<p>SQLite дерекқорында жеті негізгі кесте бар. Студенттің сегіз негізгі атрибуты және жеке ID мәні сақталады. Student пен StudentProfile арасында 1:1, Group пен Student және User пен StudyNote арасында 1:M, Student пен Subject арасында Grade кестесі арқылы M:N байланысы орнатылған. Сыртқы кілттер және бірегейлік шектеулері деректер тұтастығын сақтайды. Архитектура және ER диаграммалары репозиторийдегі <code>docs/architecture.md</code> файлында берілген.</p>
+
+<h2>2. Аутентификация</h2>
+<p><code>POST /auth/register</code> тіркелгіні ашады. Құпиясөз SQLite ішіне bcrypt хэші ретінде жазылады. <code>POST /auth/login</code> құпиясөзді тексеріп, бір сағатқа жарамды HS256 JWT береді. Middleware қолтаңбаны, жарамдылық мерзімін және тіркелгінің ағымдағы күйін тексереді. <code>GET /api/profile</code> API токенді Bearer тақырыбынан алады. Браузер сессиясы HttpOnly және SameSite=Strict cookie арқылы сақталады, өндірісте Secure атрибуты да орнатылады. Токен жоқ немесе жарамсыз болса, API 401 қайтарады.</p>
+
+<h2>3. Авторизация</h2>
+<p>Сервер жаңа тіркелгіге <code>user</code> рөлін өзі тағайындайды. Әкімші студенттерді, оқу топтарын, пәндерді, бағаларды, студент профильдерін, тіркелгілерді және оқу жазбаларын басқара алады. Пайдаланушы ашық оқу ресурстарын оқиды және тек өз жазбаларын жасайды, оқиды, өзгертеді және жояды. Жазбаның иесі дерекқордағы <code>userId</code> арқылы тексеріледі. Тыйым салынған әрекетке 403 қайтарылады.</p>
+</section>
+
+<section class="sheet">
+<header><p class="kicker">Студенттерді басқару жүйесі · СРС №2</p></header>
+<h2>4. Интеграция</h2>
+<p><code>GET /api/weather</code> Open-Meteo қызметінен Алматының ағымдағы ауа райын алады. Сервер температураны °C, жел жылдамдығын км/сағ, бақылау мен алу уақытын және қазақша ауа райы сипаттамасын қайтарады. Таймаут 4,5 секунд. Сыртқы HTTP қатесі, таймаут және жауап пішімінің қатесі 503 кодына айналады. Нәтиже басты беттегі виджетте көрсетіледі.</p>
+<p class="evidence"><strong>Тікелей HTTP тексерісі.</strong> 2026-12-10 күні жергілікті сервер <code>/api/weather</code> сұрауына 200 қайтарды. Алынған мәндер −1 °C, 5,9 км/сағ, «Ашық», бақылау уақыты Алматыда 12:00. Бұл мәндер тек сол тексеріс сәтіне қатысты.</p>
+
+<h2>5. API құжаттамасы</h2>
+<p>OpenAPI 3.0.3 спецификациясында HTTP әдістері, жол параметрлері, сұрау және жауап схемалары, мысалдар, статус кодтары мен рөл талаптары қамтылған. <code>/api-docs</code> жергілікті Swagger UI ашады. Кіру арқылы алынған токенді <strong>Authorize</strong> терезесіне енгізіп, <strong>Try it out</strong> арқылы API сұрауын орындауға болады. OpenAPI файлы Swagger CLI валидаторынан өтті. Chrome ішінде Swagger қорғалған <code>GET /api/profile</code> сұрауын Bearer JWT арқылы жіберіп, HTTP 200 алды.</p>
+
+<h2>6. Тестілеу</h2>
+<table>
+<thead><tr><th scope="col">Іске қосылған тексеріс</th><th scope="col">Нақты нәтиже</th></tr></thead>
+<tbody>
+<tr><td><code>npm test</code></td><td>28 сынақ өтті, 0 қате. Сынақтар оқшауланған SQLite жад дерекқорымен нақты жергілікті HTTP арқылы орындалды.</td></tr>
+<tr><td>Postman топтамасы · Newman</td><td>35 сұрау, 39 тексеріс, 0 қате. Токендер кіру жауаптарынан автоматты сақталды.</td></tr>
+<tr><td>Қателер мен енгізуді тексеру</td><td>400, 401, 403, 404, 409, 422, 429, 500 және 503 кодтары тексерілді.</td></tr>
+<tr><td>Оқшау істен шығу сценарийлері</td><td>Open-Meteo таймауты мен сыртқы 502 жауабы 503-ке айналды. Бөлек SQLite данасы жабылғанда API 500 және жалпы қате хабарламасын берді.</td></tr>
+<tr><td>Локал HTTP</td><td>Басты бет, студенттер беті, студент карточкасы, SQLite денсаулығы, XML, Swagger, OpenAPI және нақты ауа райы 200 қайтарды.</td></tr>
+</tbody>
+</table>
+<p class="evidence"><strong>Postman скриншотына орын.</strong> Postman Desktop Runner скриншоты әзірге алынбаған. Топтама CLI арқылы орындалды. Осы жерге Postman Desktop-тағы қорытынды терезесінің нақты скриншотын қосуға болады.</p>
+</section>
+
+<section class="sheet">
+<header><p class="kicker">Студенттерді басқару жүйесі · СРС №2</p></header>
+<h2>7. Deployment</h2>
+<p>Render үшін <code>render.yaml</code>, production іске қосу командасы, <code>.env.example</code> және <code>GET /health</code> дайындап қойылды. Сервер Render берген <code>PORT</code> мәнін қолданады. Render Blueprint жоспарында SQLite деректері үшін 1 ГБ тұрақты диск бар. Дерекқордың толық жолы — <code>/var/data/student-management.sqlite</code>.</p>
+<p>Өндірістегі әкімшінің поштасы мен құпиясөзі Render ортасының айнымалылары арқылы беріледі. Render JWT кілтін жасайды. Өндірістік іске қосу кезінде жергілікті демо тіркелгілері өшіріледі.</p>
+<p>Git тарихында фундамент <code>f5a52a4</code> коммиті және <code>srs-1-foundation</code> тегімен сақталды. Жергілікті репозиторийде GitHub қашықтағы мекенжайы берілмеген. Render қызметі жарияланбаған. Жариялау және HTTPS арқылы тексеру реті <code>README.md</code> файлында көрсетілген.</p>
+<p class="evidence"><strong>Render скриншотына орын.</strong> Қызмет жарияланғаннан кейін HTTPS мекенжайын, <code>GET /health</code> жауабын және Render Dashboard скриншотын осы жерге қосыңыз.</p>
+
+<h2>8. Қорытынды</h2>
+<p>Жергілікті қосымша API және браузер арқылы тіркелуді, аутентификацияны, рөлдер бойынша шектеуді және оқу жазбаларының CRUD операцияларын орындайды. Сыртқы ауа райы интеграциясы нақты HTTP сұрауымен, ал ақау сценарийлері оқшауланған тесттермен тексерілді. Swagger UI, Postman топтамасы, тесттер және Render конфигурациясы жобамен бірге беріледі.</p>
+
+<p class="subtle">Техникалық құжаттама · <a href="https://open-meteo.com/en/docs">Open-Meteo</a> · <a href="https://render.com/docs/blueprint-spec">Render Blueprint</a></p>
+</section>
+</body>
+</html>

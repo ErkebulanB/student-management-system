@@ -1,0 +1,9 @@
+<%- include('partials/header') %>
+<h1>Жеке профиль</h1>
+<section class="panel narrow">
+  <h2><%= viewer.name %></h2>
+  <dl><dt>Электрондық пошта</dt><dd><%= viewer.email %></dd>
+  <dt>Рөлі</dt><dd><%= viewer.role === 'admin' ? 'Әкімші' : 'Пайдаланушы' %></dd></dl>
+  <a class="button" href="/notes">Оқу жазбалары</a>
+</section>
+<%- include('partials/footer') %>

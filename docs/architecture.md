@@ -4,7 +4,12 @@
 flowchart LR
     Browser["Браузер"] --> Express["Express маршрутизаторы"]
     Client["REST клиенті"] --> Express
-    Express --> Controllers["Контроллерлер"]
+    Express --> Auth["JWT және рөл middleware"]
+    Auth --> Controllers["Контроллерлер"]
+    Express -->|ашық маршруттар| Controllers
+    Controllers --> Weather["Ауа райы қызметі"]
+    Weather --> OpenMeteo["Open-Meteo API"]
+    Swagger["Swagger UI"] --> Express
     Controllers --> EJS["EJS көріністері"]
     Controllers --> Models["Дерек модельдері"]
     Models --> SQLite["SQLite"]

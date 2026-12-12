@@ -1,0 +1,49 @@
+<% if (id === 1 || id === 2) { %>
+<form class="actions">
+<% if (id === 1) { %><label>Баға <input type="number" name="score" min="0" max="100" required></label>
+<% } else { %><label>Аты <input name="name" required></label><% } %>
+<button class="button">Есептеу</button></form>
+<% } else if (id === 3) { %>
+<form action="http://localhost:3003/" method="post"><label>Хабарлама<input name="message" value="Сәлем"></label>
+<button class="button">POST жіберу</button></form>
+<% } else if (id === 4) { %>
+<div class="table-wrap"><table><tr><th>Әдіс</th><th>URI</th><th>Сұрау денесі</th><th>Жауап</th></tr>
+<% for (const [method,uri,body,response] of [
+['GET','/students','—','200 · тізім'],['GET','/students/:id','—','200 · студент'],
+['POST','/students','JSON','201 · жаңа студент'],['PUT','/students/:id','JSON','200 · өзгеріс'],
+['DELETE','/students/:id','—','200 · жойылған студент']]) { %>
+<tr><td><%= method %></td><td><%= uri %></td><td><%= body %></td><td><%= response %></td></tr><% } %></table></div>
+<p>Терминалда орындаңыз. Қайталағанда поштаны өзгертіңіз. Жарамсыз өріс → 400, жоқ ID → 404.</p>
+<pre>curl -H 'Content-Type: application/json' -d '<%= JSON.stringify({...students[0],id:undefined,email:'new@example.test'}) %>' http://localhost:3004/students</pre>
+<% } else if (id === 5 || id === 7) { %>
+<form id="demo" method="post" action="<%= id === 5 ? '/labs/5/form' : '/labs/7/crud' %>">
+<% if (id === 5) { %><label>Аты<input name="name" value="Али" required></label><% } %>
+<button class="button"><%= id === 5 ? 'fetch арқылы жіберу' : 'CRUD тексеру' %></button></form>
+<script>
+document.querySelector('#demo').onsubmit = async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const result = document.querySelector('#result');
+  try {
+    const response = await fetch(form.action, {method:'POST', body:new URLSearchParams(new FormData(form))});
+    result.textContent = JSON.stringify(await response.json(), null, 2);
+  } catch { result.textContent = 'Жауап алынбады'; }
+};
+</script>
+<% } else if (id === 6) { %>
+<p>Жоғарыдағы үш қалыпты ашып, GPA мәндерін API жауабымен салыстырыңыз.</p>
+<% } else if (id === 8) { %>
+<p>Тексеру үшін npm test орындаңыз. Соңғы бағанда оқшауланған сынақ нөмірі берілген.</p>
+<div class="table-wrap"><table><tr><th>HTTP</th><th>Себеп</th><th>Сынақ</th></tr>
+<% for (const row of [
+['400 Bad Request','JSON пішімі бұзылған','21'],['401 Unauthorized','Токен жоқ','06'],
+['403 Forbidden','Әкімші құқығы жоқ','09'],['404 Not Found','Жазба жоқ','13'],
+['409 Conflict','Пошта тіркелген','03'],['422 Unprocessable Content','Пошта жарамсыз (/auth/register)','02'],
+['429 Too Many Requests','Сұрау шегі асты','22'],['500 Internal Server Error','Сынақ қоры жабылған','20'],
+['503 Service Unavailable','Ауа райы қызметі жауап бермеді','17']]) { %>
+<tr><% for (const cell of row) { %><td><%= cell %></td><% } %></tr><% } %></table></div>
+<% } else { %>
+<p><a href="/labs/9-10">Екі жұмысты бірге ашу</a> · Браузерде тіркеліп, жүйеге кіріңіз. API үшін Authorization: Bearer &lt;JWT&gt; қолданыңыз.</p>
+<ol><% for (const item of ['Тіркелу 201','Қате пошта 400','Кіру 200 + JWT','Қате құпиясөз 401','Токенсіз профиль 401','user профилі 200','user қосу 403','admin қосу 201','admin жою 204','Жарамсыз JWT 401']) { %><li><%= item %></li><% } %></ol>
+<% } %>
+<% if (output || id === 5) { %><pre id="result"><%= JSON.stringify(output, null, 2) %></pre><% } %>

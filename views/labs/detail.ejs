@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+<style>pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff5f3;padding:1rem}summary{cursor:pointer;padding:.6rem} nav{flex-wrap:wrap}.stack>*{min-width:0}</style>
+<a href="/labs">← Зертханалық жұмыстар</a>
+<div class="stack">
+<% for (const row of selected) { %>
+<section>
+<h1>№<%= row.id %> · <%= row.title %></h1>
+<p><strong>Мақсат</strong> · <%= row.goal %></p>
+<div class="columns">
+<article class="panel"><h2>Тапсырмалар</h2><ol>
+<% for (const task of row.tasks) { %><li><%= task %></li><% } %>
+</ol></article>
+<article class="panel"><h2>Орындалу барысы</h2><p><%= row.steps %></p>
+<strong>Тексеру нәтижесі</strong><p><%= row.result %></p>
+<strong>Қорғау сөзі</strong><p><%= row.defense %></p></article>
+</div>
+<p>Жеке іске қосу немесе тексеру · <code><%= row.command %></code></p>
+<nav><% for (const link of row.links) { %><a href="<%= link %>"><%= link %></a><% } %></nav>
+</section>
+<% } %>
+<section class="panel">
+<h2>Тәжірибе</h2>
+<%- include('demo') %>
+</section>
+<section class="panel"><h2>Бастапқы код</h2>
+<% for (const file of files) { %>
+<details><summary><%= file %></summary><pre><code><%= example(file) %></code></pre></details>
+<% } %></section>
+</div>
+<%- include('../partials/footer') %>

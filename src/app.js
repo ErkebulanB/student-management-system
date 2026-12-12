@@ -3,7 +3,7 @@ const path = require('node:path');
 const swagger = require('swagger-ui-dist');
 const { loadConfig } = require('./config');
 const { openDatabase } = require('./models/database');
-const { studentsModel } = require('./models/students');
+const { studentsModel, emailOf } = require('./models/students');
 const { usersModel } = require('./models/users');
 const { notesModel } = require('./models/notes');
 const { studentApi } = require('./controllers/students');
@@ -52,6 +52,12 @@ function createApp({ config = loadConfig(), db = openDatabase(config.databasePat
   }
   app.post('/auth/register', jsonAuth, auth.limiter, auth.register);
   app.post('/auth/login', jsonAuth, auth.limiter, auth.login);
+  app.post('/api/register', jsonAuth, auth.limiter, (req, res, next) => {
+    try { emailOf(req.body?.email); }
+    catch (error) { return next(new HttpError(400, error.message)); }
+    next();
+  }, auth.register);
+  app.post('/api/login', jsonAuth, auth.limiter, auth.login);
 
   const admin = [auth.apiAuth, auth.roleAdmin];
   app.get('/api/profile', auth.apiAuth, (req, res) => res.set('Cache-Control', 'no-store').json(req.user));
@@ -68,6 +74,8 @@ function createApp({ config = loadConfig(), db = openDatabase(config.databasePat
   });
   app.use('/api/notes', auth.apiAuth, noteApi(notes));
   app.get('/api/weather', async (req, res) => res.json(await weather()));
+  app.locals.labsEnabled = Boolean(config.labs && !config.production);
+  if (app.locals.labsEnabled) app.use('/labs', auth.browserSession, auth.browserOrigin, require('../labs/router')(app));
   app.use(browserRoutes({ db, students, notes, auth }));
   app.use((req, res, next) => next(new HttpError(404, 'Бет табылмады.')));
   app.use(errorHandler);

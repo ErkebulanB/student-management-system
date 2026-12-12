@@ -1,0 +1,7 @@
+<%- include('../partials/header') %>
+<h1><%= title %></h1>
+<ul><% for (const student of students) { %>
+<li><%= student.name %> · GPA <%= student.gpa.toFixed(2) %></li>
+<% } %></ul>
+<a href="/labs/6">Қайту</a>
+<%- include('../partials/footer') %>

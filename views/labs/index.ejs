@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+<p class="eyebrow">Веб-сервистерді әзірлеу · Жергілікті режим</p>
+<h1><%= title %></h1>
+<p>Барлық серверді бірге іске қосу үшін <code>npm run labs</code> пәрменін орындаңыз. №7 үшін қорларды бөлек қосыңыз.</p>
+<section class="columns">
+<% for (const row of lessons) { %>
+  <article class="panel">
+    <h2><a href="/labs/<%= row.id %>">№<%= row.id %> · <%= row.title %></a></h2>
+    <p><%= row.goal %></p>
+  </article>
+<% } %>
+</section>
+<p><a class="button" href="/labs/9-10">№9–10 · Бірлескен қорғау</a></p>
+<%- include('../partials/footer') %>

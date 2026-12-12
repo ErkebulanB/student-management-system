@@ -1,0 +1,27 @@
+<!doctype html><html lang="kk"><meta charset="utf-8"><title>Студенттер CRUD</title>
+<style>body{font:18px system-ui;max-width:760px;margin:3rem auto;padding:1rem}textarea,pre{width:100%;white-space:pre-wrap;overflow-wrap:anywhere}button,input{font:inherit;margin:4px}</style>
+<h1>Студенттер · JSON</h1>
+<p>Жаңа жазба үшін бірегей пошта енгізіңіз. Өзгерту немесе жою үшін ID көрсетіңіз.</p>
+<label>ID <input id="key" type="number" min="1"></label>
+<textarea id="body" rows="14" aria-label="Студент деректері"></textarea>
+<div><button>GET</button><button>POST</button><button>PUT</button><button>DELETE</button></div>
+<pre id="output"></pre>
+<script>
+const key = document.querySelector('#key');
+const editor = document.querySelector('textarea');
+const output = document.querySelector('pre');
+editor.value = JSON.stringify({name:'Ая',email:'aya@example.test',age:19,course:1,specialty:'IT',gpa:3.6,subjects:['SQL'],skills:['JS'],achievements:[]}, null, 2);
+for (const button of document.querySelectorAll('button')) button.onclick = async () => {
+  const method = button.textContent;
+  if (method === 'DELETE' && !confirm('Осы жазбаны жоясыз ба?')) return;
+  const response = await fetch('/students' + (key.value && method !== 'POST' ? '/' + key.value : ''), {
+    method, headers:{'Content-Type':'application/json'}, body:['PUT','POST'].includes(method) ? editor.value : undefined
+  });
+  const row = await response.json();
+  if (row.id && method !== 'DELETE') {
+    key.value = row.id;
+    editor.value = JSON.stringify(row, null, 2);
+  }
+  output.textContent = response.status + ' · ' + JSON.stringify(row, null, 2);
+};
+</script></html>

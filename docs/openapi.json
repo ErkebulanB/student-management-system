@@ -4286,6 +4286,246 @@
           }
         }
       }
+    },
+    "/api/login": {
+      "post": {
+        "tags": [
+          "Аутентификация"
+        ],
+        "summary": "Бір сағатқа жарамды JWT береді.",
+        "description": "Бір сағатқа жарамды JWT береді.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Сұрау сәтті орындалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Login"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Кіру деректері немесе токен жарамсыз, не токен берілмеген.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "message": "Кіру деректері немесе токен жарамсыз, не токен берілмеген."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Сұрау жиілігінің шегі асырылды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "message": "Сұрау жиілігінің шегі асырылды."
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Күту уақыты (секунд).",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/register": {
+      "post": {
+        "tags": [
+          "Аутентификация"
+        ],
+        "summary": "Пайдаланушыны тіркейді және user рөлін береді.",
+        "description": "Пайдаланушыны тіркейді және user рөлін береді. Жарамсыз пошта үшін 400 қайтарылады.",
+        "security": [],
+        "responses": {
+          "201": {
+            "description": "Ресурс жасалды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Сұрау пішімі немесе жол параметрі жарамсыз.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "message": "Сұрау пішімі немесе жол параметрі жарамсыз."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Бірегейлік немесе дерекқор байланысында қайшылық бар.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 409,
+                    "message": "Бірегейлік немесе дерекқор байланысында қайшылық бар."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Деректер валидациядан өтпеді.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 422,
+                    "message": "Деректер валидациядан өтпеді."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Сұрау жиілігінің шегі асырылды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "message": "Сұрау жиілігінің шегі асырылды."
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Күту уақыты (секунд).",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверде ішкі қате пайда болды.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 500,
+                    "message": "Серверде ішкі қате пайда болды."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterInput"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {

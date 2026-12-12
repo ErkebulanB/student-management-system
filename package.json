@@ -8,14 +8,31 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env src/server.js",
     "test": "node --test",
-    "start:production": "node src/server.js"
+    "start:production": "node src/server.js",
+    "labs": "node labs/start.js",
+    "lab1": "node labs/lab01/app.js",
+    "lab2": "node labs/lab02",
+    "watch2": "nodemon labs/lab02/index.js",
+    "lab3": "node labs/lab03/server.js",
+    "lab4": "node labs/lab04/server.js",
+    "lab7": "node labs/lab07",
+    "labdb": "sh labs/local-db.sh"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "ejs": "^3.1.10",
     "express": "^5.2.1",
+    "express-handlebars": "^9.0.6",
     "express-rate-limit": "^8.7.5",
     "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.10.0",
+    "mongoose": "^9.13.4",
+    "mysql2": "^3.26.6",
+    "pug": "^3.0.4",
+    "sequelize": "^6.37.8",
     "swagger-ui-dist": "^5.36.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }

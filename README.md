@@ -116,3 +116,41 @@ curl -fsS https://SERVICE.onrender.com/api/weather
 - [СРС №2 есебі (PDF)](docs/srs-2-report.pdf)
 - [Қорғау сөзі](docs/srs-2-defense.md)
 - [Жобаның күйі](PROJECT_STATUS.md)
+
+## Зертханалық жұмыстар №1–10
+
+Node.js 24.12–24.x ортасында жоба түбірінен орындаңыз.
+
+```sh
+npm ci --ignore-scripts
+npm run labs
+```
+
+[Зертхана мәзірі](http://localhost:3000/labs) → нөмірді таңдаңыз → тәжірибені орындаңыз → бастапқы кодты ашыңыз. №9–10 үшін [ортақ бет](http://localhost:3000/labs/9-10) және [Swagger](http://localhost:3000/api-docs) бар. Жергілікті демо тіркелгілер жоғарыда көрсетілген.
+
+- №1–2 — `npm run lab1 -- 90`, `npm run lab2 -- Dana`, `npm ls --depth=0`. `npm run watch2` кезінде labs/lab02/greet.js файлын сақтап, қайта іске қосылуын бақылаңыз.
+- №3 — [HTTP сервері](http://localhost:3003/). №4 — [CRUD формасы](http://localhost:3004/). POST басып, алынған ID арқылы GET, GPA өзгертіп PUT, соңында DELETE орындаңыз. Кіріспе тапсырманы өз бетіңізбен жазыңыз.
+- №5 — формаға ат енгізіңіз. №6 — EJS, Handlebars, Pug нәтижелерін JSON деректерімен салыстырыңыз.
+- №7 — төмендегі қорларды іске қосып, бетті жаңартыңыз. №8–10 — `npm test` арқылы қателер мен рөлдерді тексеріңіз. JSON сұраулары үшін /api/register, /api/login қолданылады. Жарамсыз поштаға /api/register 400, /auth/register 422 береді.
+
+Үш HTTP сервер бір процесте тек 127.0.0.1 мекенжайында жұмыс істейді. Ctrl+C арқылы бәрін тоқтатыңыз. 3000 порты бос болуы тиіс. `npm start` бұрынғы сайтты зертханасыз ашады. Оқу деректері data/labs.sqlite және data/lab04/students.json файлдарында сақталады. Негізгі SQLite мен Render баптауы өзгермейді.
+
+### №7 · Жергілікті қорлар
+
+Осы компьютерде mongod және data/sql-bin ішіндегі MariaDB дайын. Қорлар тоқтаған болса, бөлек терминалда `npm run labdb` орындаңыз. Басқа терминалда `npm run lab7` төрт CRUD циклін тексереді. [Қосылым күйі](http://localhost:3000/labs/7/status) нақты уақытта оқылады. MongoDB тек 127.0.0.1:27027 арқылы, MariaDB тек data/lab-sql/mysql.sock арқылы ашылады. Екі қордың атауы sms_labs. Құпиясөзсіз жергілікті MongoDB үшін тек оқу деректерін қолданыңыз. Қорларды тоқтату үшін олардың терминалында Ctrl+C басыңыз.
+
+Басқа компьютерде Docker Compose бар болса, төмендегі баламаны бір терминалда орындаңыз. Алдымен жергілікті зертхана серверлері мен қорларын тоқтатыңыз. Бұл нұсқа MySQL 8.4 қолданады.
+
+```sh
+export LAB_SQL_PASSWORD="$(openssl rand -hex 24)"
+docker compose -f labs/compose.yaml up -d
+# Қорлар дайын болған соң
+npm run lab7
+npm run labs
+# Көрсетілім аяқталғанда Ctrl+C басыңыз
+docker compose -f labs/compose.yaml down
+```
+
+[Есептер](docs/LAB_REPORTS.md) · [Қорғау сөздері](docs/LAB_DEFENSE.md) · [Сәйкестік кестесі](docs/LAB_STATUS.md)
+
+Практикалық жұмыс №2 үшін [JSONPlaceholder жинағын](docs/JSONPlaceholder.postman_collection.json) Postman ішіне импорттаңыз. Әр сұраудың сипаттамасында HTTP талдауы мен күтілетін жауап берілген. Send арқылы тексеріңіз. POST жазба қосуды ғана модельдейді.

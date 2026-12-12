@@ -1,0 +1,4 @@
+[
+  {"id":1,"name":"Али","email":"ali@example.test","age":20,"course":2,"specialty":"IT","gpa":3.7,"subjects":["HTTP"],"skills":["JS"],"achievements":[]},
+  {"id":2,"name":"Дана","email":"dana@example.test","age":19,"course":1,"specialty":"IT","gpa":3.5,"subjects":["SQL"],"skills":["CSS"],"achievements":[]}
+]

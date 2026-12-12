@@ -1,3 +1,5 @@
+const { selection } = require('../services/academic');
+const { download } = require('../services/export');
 const express = require('express');
 const { fields } = require('../models/students');
 
@@ -9,7 +11,10 @@ function escapeXml(value) {
 
 function studentApi(students, admin = (req, res, next) => next()) {
   const router = express.Router();
-  router.get('/', (req, res) => res.json(students.list()));
+  router.get('/', (req, res) => res.json(selection(students.list(), req.query)));
+  for (const format of ['csv','json']) {
+    router.get('/export.' + format, (req, res) => download(res, selection(students.list(), req.query), format));
+  }
   router.get('/xml', (req, res) => {
     const records = students.list().map(student => '<student>' +
       ['id', ...fields, 'groupName'].map(field => '<' + field + '>' + escapeXml(student[field]) + '</' + field + '>').join('') +

@@ -1,0 +1,8 @@
+<%- include('partials/header') %>
+<div class="page-heading"><h1>Жүйе күйі</h1><a href="/status" class="button secondary">Қайта тексеру</a></div>
+<div class="table-wrap"><table><thead><tr><th>Қызмет</th><th>Міндеті</th><th>Қосылым</th></tr></thead><tbody>
+<tr><td>SQLite</td><td>Негізгі деректер қоры</td><td><%= sqlite ? 'Қосылды' : 'Қолжетімсіз' %></td></tr>
+<% for (const row of optional) { %><tr><td><%= row.name === 'MySQL' ? 'mysql2' : row.name %></td><td>Қосымша</td><td><span class="status <%= row.ok ? '' : 'leave' %>"><%= row.result %></span></td></tr><% } %>
+</tbody></table></div>
+<p>MySQL үйлесімділігі MariaDB арқылы тексерілді. Қосымша қызметтер тоқтаса да негізгі жүйе жұмыс істейді.</p>
+<%- include('partials/footer') %>

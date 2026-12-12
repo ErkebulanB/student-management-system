@@ -1,16 +1,5 @@
-<!doctype html>
-<html lang="kk">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= title %> · Студенттерді басқару жүйесі</title>
-  <link rel="stylesheet" href="/api-docs/assets/swagger-ui.css">
-  <link rel="stylesheet" href="/assets/app.css">
-</head>
-<body>
-  <header class="shell swagger-header"><a class="record-link" href="/">← Басты бет</a></header>
-  <main id="swagger-ui"></main>
-  <script src="/api-docs/assets/swagger-ui-bundle.js"></script>
-  <script src="/assets/swagger.js"></script>
-</body>
-</html>
+<%- include('partials/header') %>
+<div id="swagger-ui"></div>
+<script src="/api-docs/assets/swagger-ui-bundle.js"></script>
+<script src="/assets/swagger.js"></script>
+<%- include('partials/footer') %>

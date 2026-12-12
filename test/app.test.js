@@ -360,3 +360,123 @@ test('28 өшірілген тіркелгінің JWT токені қайта �
   assert.equal(replacement.id, account.id);
   assert.equal((await fixture.send('/api/profile', { token: session.token })).status, 401);
 });
+
+test('29 Басқару панелі, рөлдер және ортақ мәзір', async t => {
+  const app = await start();
+  t.after(() => app.close());
+  const home = await (await app.send('/')).text();
+  assert.match(home, /Басқару панелі/);
+  assert.match(home, /3\.59/);
+  assert.match(home, /class="bar"/);
+  assert.doesNotMatch(home, /Зертханалық жұмыстар|href="\/labs|href="\/users/);
+  assert.equal((await app.send('/labs')).status, 404);
+  for (const credentials of [user, admin]) {
+    const signIn = await app.send('/auth/login', { method:'POST', body:new URLSearchParams(credentials).toString(),
+      headers:{'content-type':'application/x-www-form-urlencoded'} });
+    assert.equal(signIn.headers.get('location'), '/');
+    const headers = { cookie: signIn.headers.get('set-cookie').split(';')[0] };
+    const html = await (await app.send('/', {headers})).text();
+    const privileged = credentials === admin;
+    assert.equal(html.includes('href="/users"'), privileged);
+    for (const path of ['/students','/groups','/teachers','/subjects','/grades','/notes','/profile','/api-docs']) {
+      assert.equal((await app.send(path,{headers})).status, 200, path);
+    }
+    for (const path of ['/users','/status','/subjects?edit=1']) {
+      const response = await app.send(path,{headers});
+      assert.equal(response.status, privileged ? 200 : 403, path);
+      if (privileged && path === '/status') assert.match(await response.text(), /SQLite/);
+    }
+    const post = { method:'POST', body:{name:'Бірінші', program:'IT'}, headers:{...headers, 'x-sms-client':'dashboard'} };
+    assert.equal((await app.send('/api/groups', {...post, headers:{...post.headers, origin:'https://unrelated.test'}})).status,403);
+    assert.equal((await app.send('/api/groups',post)).status,privileged ? 201 : 403);
+  }
+});
+
+test('30 Оқу үдерісі, байланыстар, GPA және CRUD', async t => {
+  const app = await start();
+  t.after(() => app.close());
+  const { token } = await login(app, admin);
+  const guest = await login(app, user);
+  const resources = [];
+  async function add(section, body, changes) {
+    const url = '/api/' + section;
+    assert.equal((await app.send(url, {method:'POST',body,token:guest.token})).status,403);
+    const created = await app.send(url,{method:'POST',body,token});
+    assert.equal(created.status,201,section);
+    const path = url + '/' + (await created.json()).id;
+    resources.unshift(path);
+    assert.equal((await app.send(path,{method:'PUT',body,token:guest.token})).status,403);
+    assert.equal((await app.send(path,{method:'DELETE',token:guest.token})).status,403);
+    const updated = await app.send(path,{method:'PUT',body:{...body,...changes},token});
+    assert.equal(updated.status,200);
+    const item = await (await app.send(path)).json();
+    for (const [key,value] of Object.entries(changes)) assert.equal(item[key],value);
+    return item.id;
+  }
+  const groupId = await add('groups',{name:'WEB-A',program:'Web'},{name:'WEB-B'});
+  const teacherId = await add('teachers',{name:'Teacher',email:'teacher@example.test'},{name:'Dana'});
+  const subjectId = await add('subjects',{name:'HTTP',credits:3},{teacherId});
+  const studentId = await add('students',{...studentInput,groupId},{firstName:'Айжан'});
+  await add('grades',{studentId,subjectId,score:83},{score:99});
+  assert.match(await (await app.send('/students/'+studentId)).text(),/GPA 4.00/);
+  assert.match(await (await app.send('/teachers')).text(),/HTTP/);
+  assert.match(await (await app.send('/subjects')).text(),/Dana/);
+  const home = await (await app.send('/')).text();
+  assert.match(home,/WEB-B/);
+  assert.match(home,/Айжан/);
+  assert.match(home,/3\.73/);
+  assert.equal((await app.send('/api/teachers',{method:'POST',token,body:{name:'A',email:'invalid'}})).status,422);
+  assert.equal((await app.send('/api/grades',{method:'POST',token,body:{studentId,subjectId,score:101}})).status,422);
+  for (const path of resources) {
+    assert.equal((await app.send(path,{method:'DELETE',token})).status,204);
+    assert.equal((await app.send(path)).status,404);
+  }
+});
+
+test('31 Іздеу, курс, сұрыптау, экспорт және OpenAPI', async t => {
+  const app = await start();
+  t.after(() => app.close());
+  const { course } = require('../src/services/academic');
+  assert.equal(course(2024,new Date(2025,7,31)),1);
+  assert.equal(course(2024,new Date(2025,8,1)),2);
+  const query = '?q=' + encodeURIComponent('аРуЖАН') + '&group=1&course=' + course(2024);
+  const list = await (await app.send('/api/students'+query)).json();
+  assert.equal(list.length,1);
+  assert.equal(list[0].id,1);
+  assert.equal((await (await app.send('/api/students?sort=recent')).json())[0].id,3);
+  assert.equal((await app.send('/api/students?course=-1')).status,400);
+  assert.deepEqual(await (await app.send('/api/students/export.json'+query)).json(),list);
+  const csv = await app.send('/api/students/export.csv'+query);
+  assert.match(csv.headers.get('content-disposition'),/attachment.*students.csv/);
+  assert.match(csv.headers.get('content-type'),/text\/csv/);
+  const content = await csv.text();
+  assert.match(content,/ST-001/);
+  assert.doesNotMatch(content,/ST-002|ST-003/);
+  const spec = await (await app.send('/api/openapi.json')).json();
+  assert.ok(spec.paths['/api/teachers/{id}'].put);
+  assert.ok(spec.paths['/api/students/export.csv'].get);
+  assert.ok(spec.components.schemas.Subject.properties.teacherId);
+});
+
+test('32 Бұрынғы SQLite сызбасынан көшу және қайта ашу', t => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(),'sms-upgrade-'));
+  t.after(() => fs.rmSync(dir,{recursive:true}));
+  const file = path.join(dir,'sms.sqlite');
+  const old = new (require('node:sqlite').DatabaseSync)(file);
+  old.exec(`CREATE TABLE subjects(id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, credits INTEGER NOT NULL);
+    INSERT INTO subjects VALUES(43,'Алгебра',4);
+    CREATE TABLE app_metadata(key TEXT PRIMARY KEY);
+    INSERT INTO app_metadata VALUES('demo-data-v1');`);
+  old.close();
+  const first = openDatabase(file);
+  first.exec("INSERT INTO teachers VALUES(5,'Dana','test@example.test'); UPDATE subjects SET teacherId=5 WHERE id=43");
+  first.close();
+  const second = openDatabase(file);
+  t.after(() => second.close());
+  assert.deepEqual({...second.prepare('SELECT * FROM subjects').get()},{id:43,name:'Алгебра',credits:4,teacherId:5});
+  second.exec('DELETE FROM teachers WHERE id=5');
+  assert.equal(second.prepare('SELECT teacherId FROM subjects').get().teacherId,null);
+  assert.deepEqual(second.prepare('PRAGMA foreign_key_check').all(),[]);
+});

@@ -22,6 +22,7 @@ erDiagram
     Group ||--o{ Student : "оқиды"
     Student ||--o| StudentProfile : "профилі"
     Student ||--o{ Grade : "алады"
+    Teacher |o--o{ Subject : "оқытады"
     Subject ||--o{ Grade : "бағаланады"
     User ||--o{ StudyNote : "жазады"
     Student {
@@ -45,7 +46,13 @@ erDiagram
         string name UK
         string program
     }
+    Teacher {
+        integer id PK
+        string name
+        string email UK
+    }
     Subject {
+        integer teacherId FK
         integer id PK
         string name UK
         integer credits

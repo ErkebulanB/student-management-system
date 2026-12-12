@@ -9,14 +9,16 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "test": "node --test",
     "start:production": "node src/server.js",
-    "labs": "node labs/start.js",
+    "labs": "node --test test/labs.test.js",
     "lab1": "node labs/lab01/app.js",
     "lab2": "node labs/lab02",
     "watch2": "nodemon labs/lab02/index.js",
     "lab3": "node labs/lab03/server.js",
     "lab4": "node labs/lab04/server.js",
     "lab7": "node labs/lab07",
-    "labdb": "sh labs/local-db.sh"
+    "labdb": "sh labs/local-db.sh",
+    "dev": "nodemon --watch src --watch views --ext js,ejs src/server.js",
+    "export": "node --env-file-if-exists=.env src/export-students.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

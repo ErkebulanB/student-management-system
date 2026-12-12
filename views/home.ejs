@@ -1,26 +1,39 @@
 <%- include('partials/header') %>
-<section class="hero">
-  <div>
-    <p class="eyebrow">Оқу деректерін басқару</p>
-    <h1>Студенттерді<br>басқару жүйесі</h1>
-    <p>Студенттер тізімін, оқу топтарын және бағаларды бір жерден қараңыз.</p>
-    <div class="actions"><a class="button" href="/students">Студенттерді қарау <span aria-hidden="true">→</span></a>
-    <% if (viewer) { %><a class="button hero-secondary" href="/notes">Оқу жазбалары</a><% } %></div>
-  </div>
-  <aside class="weather" aria-labelledby="weather-title">
-    <p class="eyebrow">Ауа райы</p>
-    <h2 id="weather-title">Алматы</h2>
-    <div id="weather" aria-live="polite"><p>Деректер жүктелуде…</p></div>
-    <a href="https://open-meteo.com/">Open-Meteo</a>
-  </aside>
-</section>
-<section class="summary" aria-labelledby="summary-title">
-  <h2 id="summary-title">Жүйедегі деректер</h2>
-  <div class="metrics">
-    <article><p>Студенттер</p><strong><%= counts.students %></strong></article>
-    <article><p>Оқу топтары</p><strong><%= counts.groups %></strong></article>
-    <article><p>Пәндер</p><strong><%= counts.subjects %></strong></article>
-  </div>
-</section>
+<div class="page-heading">
+<div><p class="eyebrow"><%= new Date().toLocaleDateString('kk-KZ', {dateStyle:'long',timeZone:'Asia/Almaty'}) %></p>
+<h1>Басқару панелі</h1></div>
+<% if (viewer?.role === 'admin') { %><a class="button" href="/students/new">+ Студент қосу</a><% } %>
+</div>
+<div class="stack">
+<div class="metrics">
+<% for (const [key,label] of Object.entries({students:'Студенттер',groups:'Оқу топтары',teachers:'Оқытушылар',subjects:'Пәндер',grades:'Орташа GPA'})) { %>
+<a href="/<%= key %>" class="panel"><p><%= label %></p><strong><%= counts[key] %></strong><span>↗</span></a>
+<% } %>
+</div>
+<div class="columns charts">
+<% for (const [heading,items,grouped] of [['Топтардағы студенттер',groups,true],['Бағалардың үлестірімі',bands,false]]) {
+const total = items.reduce((sum,item) => sum + item.total,0); %>
+<section class="panel"><h2><%= heading %></h2>
+<% if (!total) { %><p>Деректер жоқ.</p><% } else { %>
+<% for (const item of items) { %>
+<div class="bar"><a href="<%= grouped ? '/students?group='+item.id : '/grades' %>"><%= item.name %></a>
+<svg width="100%" height="12" aria-hidden="true"><rect width="100%" height="12" rx="6" fill="#eff2f6"/><rect width="<%= item.total/total*100 %>%" height="12" rx="6" fill="<%= grouped ? '#128679' : '#6366ce' %>"/></svg>
+<strong><%= item.total %></strong></div>
+<% } } %>
+<small><%= grouped ? 'Барлығы · ' + counts.students + ' студент' : 'GPA есебіне ' + graded + ' студент кірді' %></small>
+</section><% } %>
+</div>
+<div class="overview">
+<section class="panel"><div class="page-heading"><h2>Соңғы қосылған студенттер</h2><a class="record-link" href="/students?sort=recent">Барлығы →</a></div>
+<% for (const row of recent) { %>
+<a class="recent" href="/students/<%= row.id %>"><span class="avatar"><%= row.firstName[0] %><%= row.lastName[0] %></span>
+<strong><%= row.lastName %> <%= row.firstName %></strong><small><%= row.groupName %></small>
+<span class="status <%= row.status %>"><%= statusNames[row.status] %></span></a>
+<% } if (!recent.length) { %><p>Студенттер қосылмаған.</p><% } %></section>
+<aside class="weather" aria-labelledby="weather-title"><p class="eyebrow">Ауа райы</p>
+<h2 id="weather-title">Алматы</h2>
+<div id="weather" aria-live="polite">Деректер жүктелуде…</div>
+<a href="https://open-meteo.com/">Open-Meteo</a></aside>
+</div></div>
 <script defer src="/assets/weather.js"></script>
 <%- include('partials/footer') %>

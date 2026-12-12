@@ -1,12 +1,23 @@
 <%- include('partials/header') %>
 <div class="page-heading"><div><h1>Студенттер</h1><p>Тізімдегі студенттер саны · <%= students.length %></p></div>
 <% if (viewer?.role === 'admin') { %><a class="button" href="/students/new">+ Студент қосу</a><% } %></div>
-<% if (!students.length) { %><p class="panel">Студенттер әлі қосылмаған.</p><% } else { %>
+<form class="panel filters" action="/students">
+<label>Іздеу<input type="search" name="q" value="<%= filters.q %>" placeholder="Аты, нөмірі немесе пошта"></label>
+<label>Оқу тобы<select name="group"><option value="">Барлығы</option>
+<% for (const group of groups) { %><option value="<%= group.id %>" <%= String(group.id) === filters.group ? 'selected' : '' %>><%= group.name %></option><% } %></select></label>
+<label>Курс<select name="course"><option value="">Барлығы</option>
+<% for (const level of levels) { %><option value="<%= level %>" <%= String(level) === filters.course ? 'selected' : '' %>><%= level %></option><% } %></select></label>
+<label>Сұрыптау<select name="sort"><option value="name">Тегі бойынша</option><option value="recent" <%= filters.sort === 'recent' ? 'selected' : '' %>>Жаңалары</option><option value="course" <%= filters.sort === 'course' ? 'selected' : '' %>>Курс бойынша</option></select></label>
+<button class="button">Қолдану</button><a href="/students">Тазарту</a>
+</form>
+<p class="actions">Тізімді жүктеу
+<% for (const format of ['json','csv']) { %><a class="button secondary small" href="/api/students/export.<%= format %>?<%= search %>"><%= format.toUpperCase() %></a><% } %></p>
+<% if (!students.length) { %><p class="panel">Студент табылмады.</p><% } else { %>
 <div class="table-wrap">
-<table><thead><tr><th scope="col">Студент</th><th scope="col">Нөмірі</th><th scope="col">Тобы</th><th scope="col">Мәртебесі</th></tr></thead>
+<table><thead><tr><th scope="col">Студент</th><th scope="col">Нөмірі</th><th scope="col">Тобы</th><th scope="col">Курс</th><th scope="col">Мәртебесі</th></tr></thead>
 <tbody><% for (const student of students) { %>
 <tr><td><a class="record-link" href="/students/<%= student.id %>"><%= student.lastName %> <%= student.firstName %></a><br><small><%= student.email %></small></td>
-<td><%= student.studentNumber %></td><td><%= student.groupName %></td><td><span class="status <%= student.status %>"><%= statusNames[student.status] %></span></td></tr>
+<td><%= student.studentNumber %></td><td><%= student.groupName %></td><td><%= course(student.enrollmentYear) %></td><td><span class="status <%= student.status %>"><%= statusNames[student.status] %></span></td></tr>
 <% } %></tbody></table>
 </div><% } %>
 <%- include('partials/footer') %>

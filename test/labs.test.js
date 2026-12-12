@@ -26,10 +26,10 @@ async function listen(server) {
 function close(server) {
   return new Promise(resolve => server.close(resolve));
 }
-async function site(t, labs = true) {
-  const app = createApp({ config: { ...loadConfig({}), databasePath: ':memory:', labs } });
+async function site(t, labs = false) {
+  const app = labs ? require('../labs/archive')() : createApp({ config: { ...loadConfig({}), databasePath: ':memory:' } });
   const server = require('node:http').createServer(app);
-  t.after(async () => { await close(server); app.locals.db.close(); });
+  t.after(async () => { await close(server); app.locals.db?.close(); });
   return listen(server);
 }
 
@@ -88,8 +88,8 @@ test('Зертхана әдеттегі режимде жабық', async t => {
   await request('/labs/7/crud', 404, 'POST');
 });
 
-test('Барлық бет, Express, шаблондар', async t => {
-  const request = await site(t);
+test('Мұрағаттағы беттер, Express, шаблондар', async t => {
+  const request = await site(t, true);
   assert.match(await request('/labs'), /Зертханалық жұмыстар/);
   for (const id of [1,2,3,4,5,6,7,8,9,10,'9-10']) {
     const html = await request('/labs/' + id);

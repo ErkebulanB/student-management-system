@@ -52,9 +52,18 @@ function openDatabase(path) {
           (2,'Данияр','Әбілов','daniyar@example.test','ST-002','2006-02-20',2024,'active',2),
           (3,'Айша','Нұрлан','aisha@example.test','ST-003','2005-11-09',2024,'leave',1);
         INSERT INTO student_profiles VALUES (1,'Алматы','Веб-қосымшаларды әзірлеуге қызығады.');
-        INSERT INTO subjects VALUES (1,'Веб-сервистерді әзірлеу',5),(2,'Дерекқорлар',4);
+        INSERT INTO subjects (id,name,credits) VALUES (1,'Веб-сервистерді әзірлеу',5),(2,'Дерекқорлар',4);
         INSERT INTO grades VALUES (1,1,1,95),(2,1,2,91),(3,2,1,88);
       `);
+    }
+    db.exec(`
+      CREATE TABLE IF NOT EXISTS teachers (
+        id INTEGER PRIMARY KEY, name TEXT NOT NULL,
+        email TEXT NOT NULL COLLATE NOCASE UNIQUE
+      );
+    `);
+    if (!db.prepare('PRAGMA table_info(subjects)').all().some(column => column.name === 'teacherId')) {
+      db.exec('ALTER TABLE subjects ADD COLUMN teacherId INTEGER REFERENCES teachers(id) ON DELETE SET NULL');
     }
     db.exec('COMMIT');
     return db;

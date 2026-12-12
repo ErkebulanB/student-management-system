@@ -41,7 +41,7 @@ function createApp({ config = loadConfig(), db = openDatabase(config.databasePat
     db.prepare('SELECT 1').get();
     res.json({ status: 'ok' });
   });
-  app.get('/api-docs', (req, res) => res.render('swagger', { title: 'API құжаттамасы' }));
+  app.get('/api-docs', auth.browserSession, (req, res) => res.render('swagger', { title: 'API құжаттамасы' }));
   app.get('/api/openapi.json', (req, res) => res.sendFile(path.resolve(__dirname, '../docs/openapi.json')));
   app.use('/api-docs/assets', express.static(swagger.getAbsoluteFSPath(), { index: false }));
 
@@ -59,10 +59,10 @@ function createApp({ config = loadConfig(), db = openDatabase(config.databasePat
   }, auth.register);
   app.post('/api/login', jsonAuth, auth.limiter, auth.login);
 
-  const admin = [auth.apiAuth, auth.roleAdmin];
+  const admin = [auth.dashboardAuth, auth.roleAdmin];
   app.get('/api/profile', auth.apiAuth, (req, res) => res.set('Cache-Control', 'no-store').json(req.user));
   app.use('/api/students', studentApi(students, admin));
-  for (const [route, table] of [['groups', 'groups'], ['subjects', 'subjects'], ['grades', 'grades'], ['student-profiles', 'student_profiles']]) {
+  for (const [route, table] of [['groups', 'groups'], ['teachers', 'teachers'], ['subjects', 'subjects'], ['grades', 'grades'], ['student-profiles', 'student_profiles']]) {
     app.use('/api/' + route, catalogApi(db, table, admin));
   }
   app.get('/api/users', admin, (req, res) => res.json(users.list()));
@@ -74,9 +74,7 @@ function createApp({ config = loadConfig(), db = openDatabase(config.databasePat
   });
   app.use('/api/notes', auth.apiAuth, noteApi(notes));
   app.get('/api/weather', async (req, res) => res.json(await weather()));
-  app.locals.labsEnabled = Boolean(config.labs && !config.production);
-  if (app.locals.labsEnabled) app.use('/labs', auth.browserSession, auth.browserOrigin, require('../labs/router')(app));
-  app.use(browserRoutes({ db, students, notes, auth }));
+  app.use(browserRoutes({ db, students, notes, auth, users }));
   app.use((req, res, next) => next(new HttpError(404, 'Бет табылмады.')));
   app.use(errorHandler);
   return app;

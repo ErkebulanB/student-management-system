@@ -32,7 +32,7 @@ function studentsModel(db) {
     return {
       ...student,
       profile: db.prepare('SELECT city, biography FROM student_profiles WHERE studentId = ?').get(student.id) ?? null,
-      grades: db.prepare('SELECT grades.*, subjects.name AS subjectName FROM grades JOIN subjects ON subjects.id = grades.subjectId WHERE studentId = ? ORDER BY grades.id').all(student.id)
+      grades: db.prepare('SELECT grades.*, subjects.credits, subjects.name AS subjectName FROM grades JOIN subjects ON subjects.id = grades.subjectId WHERE studentId = ? ORDER BY grades.id').all(student.id)
     };
   }
 

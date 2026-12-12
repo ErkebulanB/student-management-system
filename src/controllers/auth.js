@@ -47,6 +47,17 @@ function authController(users, config) {
     next();
   }
 
+  function dashboardAuth(req, res, next) {
+    if (req.get('authorization') || req.get('X-SMS-Client') !== 'dashboard') return apiAuth(req, res, next);
+    browserOrigin(req, res, error => {
+      if (error) return next(error);
+      browserSession(req, res, () => {
+        if (!req.user) return next(new HttpError(401, 'Жүйеге қайта кіріңіз.'));
+        next();
+      });
+    });
+  }
+
   function roleAdmin(req, res, next) {
     if (req.user?.role !== 'admin') throw new HttpError(403, 'Әкімші құқығы қажет.');
     next();
@@ -77,13 +88,13 @@ function authController(users, config) {
     res.set('Cache-Control', 'no-store');
     if (req.is('application/x-www-form-urlencoded')) {
       res.cookie(cookieName, token, { ...cookieOptions, maxAge: config.tokenTtl * 1000 });
-      return res.redirect(303, '/profile');
+      return res.redirect(303, '/');
     }
     res.json({ token, expiresIn: config.tokenTtl, user });
   }
 
   return {
-    apiAuth, browserSession, browserAuth, browserOrigin, roleAdmin, limiter,
+    apiAuth, dashboardAuth, browserSession, browserAuth, browserOrigin, roleAdmin, limiter,
     register: async (req, res) => {
       const user = await users.register(req.body);
       if (req.is('application/x-www-form-urlencoded')) return res.redirect(303, '/login?registered=1');

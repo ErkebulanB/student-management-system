@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+<% const admin = viewer?.role === 'admin'; const row = edit || {}; const url = '/' + section; %>
+<div class="page-heading"><div><h1><%= title %></h1><p>Жазбалар саны · <%= rows.length %>
+<% if (section === 'grades' && rows.length) { %> · Орташа балл <%= (rows.reduce((sum,item) => sum + item.score, 0) / rows.length).toFixed(1) %><% } %></p></div></div>
+<div class="stack">
+<% if (admin && (section !== 'users' || edit)) { %>
+<section class="panel">
+<h2><%= edit ? 'Жазбаны өңдеу' : 'Жаңа жазба' %></h2>
+<% if (section === 'grades' && (!options.students.length || !options.subjects.length)) { %>
+<p>Алдымен <a href="/students">студент</a> пен <a href="/subjects">пән</a> қосыңыз.</p>
+<% } else { %>
+<form class="filters" method="post" data-api="/api<%= url %><%= edit ? '/' + row.id : '' %>" data-method="<%= edit ? 'PUT' : 'POST' %>">
+<% if (section === 'grades') { %>
+<% for (const [key, list, label] of [['studentId', options.students, columns[0]], ['subjectId', options.subjects, columns[1]]]) { %>
+<label><%= label %><select name="<%= key %>" required>
+<% for (const item of list) { %><option value="<%= item.id %>" <%= row[key] === item.id ? 'selected' : '' %>><%= item.name %></option><% } %>
+</select></label>
+<% } %>
+<label>Балл<input name="score" type="number" min="0" max="100" required value="<%= row.score %>"></label>
+<% } else { %>
+<label><%= columns[0] %><input name="name" required maxlength="120" value="<%= row.name %>"></label>
+<% if (section === 'groups') { %>
+<label>Бағдарлама<input name="program" maxlength="120" required value="<%= row.program %>"></label>
+<% } else if (section === 'subjects') { %>
+<label>Кредит саны<input name="credits" type="number" min="1" max="30" required value="<%= row.credits %>"></label>
+<label>Оқытушы<select name="teacherId"><option value="">Тағайындалмаған</option>
+<% for (const teacher of options.teachers) { %><option value="<%= teacher.id %>" <%= teacher.id === row.teacherId ? 'selected' : '' %>><%= teacher.name %></option><% } %>
+</select></label>
+<% } else { %>
+<label>Электрондық пошта<input name="email" type="email" required maxlength="254" value="<%= row.email %>"></label>
+<% if (section === 'users') { %><label>Рөл<select name="role"><option value="user">Пайдаланушы</option><option value="admin" <%= row.role === 'admin' ? 'selected' : '' %>>Әкімші</option></select></label><% } %>
+<% } } %>
+<button class="button"><%= edit ? 'Сақтау' : 'Қосу' %></button>
+<% if (edit) { %><a class="button secondary" href="<%= url %>">Бас тарту</a><% } %>
+</form>
+<% } %></section><% } %>
+<div class="table-wrap"><table>
+<thead><tr><% for (const label of columns) { %><th><%= label %></th><% } %><% if (admin) { %><th>Әрекеттер</th><% } %></tr></thead>
+<tbody>
+<% for (const item of rows) { %><tr>
+<% if (section === 'grades') { %>
+<td><a class="record-link" href="/students/<%= item.studentId %>"><%= item.lastName %> <%= item.firstName %></a><br><small><%= item.studentNumber %></small></td>
+<td><%= item.subject %></td><td><strong><%= item.score %></strong> / 100</td>
+<% } else { %><td><strong><%= item.name %></strong></td>
+<% if (section === 'groups') { %><td><%= item.program %></td><td><a class="record-link" href="/students?group=<%= item.id %>"><%= item.size %> студент →</a></td>
+<% } else if (section === 'subjects') { %><td><%= item.credits %></td><td><%= item.teacher || 'Тағайындалмаған' %></td>
+<% } else { %><td><%= item.email %></td><td><%= section === 'users' ? (item.role === 'admin' ? 'Әкімші' : 'Пайдаланушы') : item.subjects || '—' %></td>
+<% } } %>
+<% if (admin) { %><td><div class="actions">
+<a class="button small secondary" href="<%= url %>?edit=<%= item.id %>">Өңдеу</a>
+<% if (section !== 'users' || item.id !== viewer.id) { %>
+<form method="post" data-api="/api<%= url %>/<%= item.id %>" data-method="DELETE" data-confirm="<%= section === 'subjects' ? 'Пәнді барлық бағаларымен бірге жоясыз ба?' : section === 'users' ? 'Тіркелгіні жазбаларымен бірге жоясыз ба?' : 'Жазбаны жоясыз ба?' %>">
+<button class="button small danger">Жою</button></form><% } %>
+</div></td><% } %></tr><% } %>
+<% if (!rows.length) { %><tr><td colspan="<%= admin ? 4 : 3 %>">Әзірге жазба жоқ.</td></tr><% } %>
+</tbody></table></div></div>
+<%- include('partials/footer') %>

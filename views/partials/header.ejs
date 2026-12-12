@@ -4,28 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= title %> · Студенттерді басқару жүйесі</title>
+  <% if (currentPath === '/api-docs') { %><link rel="stylesheet" href="/api-docs/assets/swagger-ui.css"><% } %>
   <link rel="stylesheet" href="/assets/app.css">
+  <script defer src="/assets/records.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Негізгі мазмұнға өту</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">СБ</span><span>Студенттерді<br>басқару жүйесі</span></a>
-      <nav aria-label="Басты мәзір">
-        <% if (labsEnabled) { %><a href="/labs">Зертханалық жұмыстар</a><% } %>
-        <a href="/" <% if (currentPath === '/') { %>aria-current="page"<% } %>>Басты бет</a>
-        <a href="/students" <% if (currentPath.startsWith('/students')) { %>aria-current="page"<% } %>>Студенттер</a>
-        <% if (viewer) { %><a href="/notes" <% if (currentPath.startsWith('/notes')) { %>aria-current="page"<% } %>>Жазбалар</a><% } %>
-        <a href="/api-docs">API құжаттамасы</a>
-      </nav>
-      <div class="account">
-        <% if (viewer) { %>
-          <a href="/profile"><%= viewer.name %></a>
-          <form method="post" action="/logout"><button class="button secondary small">Шығу</button></form>
-        <% } else { %>
-          <a href="/login">Кіру</a><a class="button small" href="/register">Тіркелу</a>
-        <% } %>
-      </div>
-    </div>
-  </header>
-  <main id="main" class="shell main">
+<a class="skip" href="#main">Мазмұнға өту</a>
+<% const menu = [
+  ['/', 'Басқару панелі', 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
+  ['/students','Студенттер','M2 8l10-5 10 5-10 5z M6 10v7q6 5 12 0v-7 M22 8v8'],
+  ['/groups','Оқу топтары','M2 19v-2q0-4 6-4t6 4v2 M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 4q6 3 0 7 M17 13q5 0 5 6'],
+  ['/teachers','Оқытушылар','M3 4h18v12H3z M8 21l4-5 4 5 M8 9h8'],
+  ['/subjects','Пәндер','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'],
+  ['/grades','Үлгерім','M3 20h18 M6 16V9 M12 16V4 M18 16v-5'],
+  ['/notes','Оқу жазбалары','M5 3h14v18H5z M9 8h6 M9 12h6 M9 16h3', 'signed'],
+  ['/users','Пайдаланушылар','M12 2l9 4v6q-1 7-9 10-8-3-9-10V6z M8 12l3 3 5-6','admin'],
+  ['/status','Жүйе күйі','M2 12h5l3-9 5 18 3-9h4','admin'],
+  ['/api-docs','API құжаттамасы','M7 7l-5 5 5 5 M17 7l5 5-5 5 M14 4l-4 16'],
+  ['/profile','Жеке профиль','M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21q0-7 8-7t8 7','signed']
+]; %>
+<aside class="sidebar">
+<a class="brand" href="/"><span class="brand-mark">СБ</span>Студенттерді<br>басқару жүйесі</a>
+<nav aria-label="Басты мәзір">
+<% for (const [path,label,icon,role] of menu) {
+ if (role && (!viewer || (role === 'admin' && viewer.role !== 'admin'))) continue; %>
+<a href="<%= path %>" <%= currentPath === path || currentPath.startsWith(path + '/') ? 'aria-current=page' : '' %>>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="<%= icon %>"/></svg><%= label %></a>
+<% } %>
+</nav>
+</aside>
+<header class="site-header"><div class="shell header-inner">
+<form action="/students" class="quick-search"><input type="search" name="q" aria-label="Студентті іздеу" placeholder="Студентті іздеу…"></form>
+<div class="account">
+<% if (viewer) { %>
+<a href="/profile"><%= viewer.name %><br><small><%= viewer.role === 'admin' ? 'Әкімші' : 'Пайдаланушы' %></small></a>
+<form method="post" action="/logout"><button class="button secondary small">Шығу</button></form>
+<% } else { %><a href="/login">Кіру</a><a class="button small" href="/register">Тіркелу</a><% } %>
+</div></div></header>
+<main id="main" class="shell main">
+<p id="notification" role="status" class="notice" hidden></p>

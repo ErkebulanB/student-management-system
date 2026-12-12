@@ -1,7 +1,7 @@
 <%- include('partials/header') %>
 <a class="back" href="<%= student.id ? '/students/' + student.id : '/students' %>">← Артқа</a>
 <h1><%= title %></h1>
-<form class="panel form-grid" method="post" action="<%= student.id ? '/students/' + student.id + '/edit' : '/students' %>">
+<form data-api="/api/students<%= student.id ? '/' + student.id : '' %>" data-method="<%= student.id ? 'PUT' : 'POST' %>" class="panel form-grid" method="post" action="<%= student.id ? '/students/' + student.id + '/edit' : '/students' %>">
   <label>Аты<input name="firstName" value="<%= student.firstName %>" required maxlength="120"></label>
   <label>Тегі<input name="lastName" value="<%= student.lastName %>" required maxlength="120"></label>
   <label>Электрондық пошта<input name="email" type="email" value="<%= student.email %>" required maxlength="254"></label>

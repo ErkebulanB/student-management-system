@@ -1,6 +1,6 @@
 const express = require('express');
 const { HttpError } = require('../errors');
-const { idOf, requiredText } = require('../models/students');
+const { idOf, requiredText, emailOf } = require('../models/students');
 
 function integer(value, min, max, name) {
   if (!/^\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value)) ||
@@ -15,9 +15,14 @@ const catalog = {
     name: value => requiredText(value, 'Топ атауы'),
     program: value => requiredText(value, 'Бағдарлама')
   } },
+  teachers: { key: 'id', fields: {
+    name: value => requiredText(value, 'Оқытушы'),
+    email: emailOf
+  } },
   subjects: { key: 'id', fields: {
     name: value => requiredText(value, 'Пән атауы'),
-    credits: value => integer(value, 1, 30, 'Кредит саны')
+    credits: value => integer(value, 1, 30, 'Кредит саны'),
+    teacherId: value => value == null || value === '' ? null : idOf(value)
   } },
   grades: { key: 'id', fields: {
     studentId: value => integer(value, 1, Number.MAX_SAFE_INTEGER, 'Студент ID'),
@@ -54,7 +59,7 @@ function catalogApi(db, table, admin) {
   router.put('/:id', admin, (req, res) => {
     const record = get(req.params.id);
     const assignments = editKeys.map(field => field + ' = ?').join(', ');
-    db.prepare('UPDATE ' + table + ' SET ' + assignments + ' WHERE ' + key + ' = ?').run(...values(editKeys, req.body), record[key]);
+    db.prepare('UPDATE ' + table + ' SET ' + assignments + ' WHERE ' + key + ' = ?').run(...values(editKeys, { teacherId: record.teacherId, ...req.body }), record[key]);
     res.json(get(record[key]));
   });
   router.delete('/:id', admin, (req, res) => {
